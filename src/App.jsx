@@ -268,24 +268,24 @@ export default function App() {
   const byModule = (mod) => filteredResources.filter((r) => r.module === mod);
 
   return (
-    <div className="page">
-      <header className="navbar">
+    <div className="dashboard-shell">
+      <aside className="sidebar">
         <a href="#top" className="brand">
           <span className="brand-badge">CN</span>
-          <span>Campus Nexa</span>
+          <span>Campus <b>Nexa</b></span>
         </a>
-
-        <nav className="nav-links" aria-label="Primary Navigation">
-          <a href="#marketplace">Marketplace</a>
-          <a href="#venues">Venues</a>
-          <a href="#sports">Sports</a>
-          <a href="#news">News &amp; Events</a>
-          <a href="#requests">
-            Requests ({requests.length})
-          </a>
+        <p className="sidebar-label">WORKSPACE</p>
+        <nav className="sidebar-nav" aria-label="Primary Navigation">
+          <a className="nav-item selected" href="#top"><span>⌂</span> Overview</a>
+          <a className="nav-item" href="#venues"><span>▦</span> Class venues</a>
+          <a className="nav-item" href="#sports"><span>⚽</span> Sports facilities</a>
+          <a className="nav-item" href="#marketplace"><span>▤</span> Marketplace</a>
+          <a className="nav-item" href="#news"><span>◷</span> Events &amp; news</a>
+          <a className="nav-item" href="#requests"><span>✓</span> My requests <em>{requests.length}</em></a>
         </nav>
-
-        <div className="role-switcher" role="group" aria-label="Switch Role View">
+        <div className="sidebar-bottom">
+          <div className="role-caption">VIEW AS</div>
+          <div className="role-switcher" role="group" aria-label="Switch Role View">
           <button
             type="button"
             className={`role-btn ${roleView === "user" ? "active" : ""}`}
@@ -300,35 +300,31 @@ export default function App() {
           >
             Admin Hub
           </button>
-        </div>
-      </header>
-
-      <main id="top">
-        <section className="hero">
-          <p className="hero-slogan">CONNECT. ENGAGE. EXPERIENCE.</p>
-          <h1>Your All-in-One Campus Hub</h1>
-          <p>
-            Check clash-free lecture halls and sports slots, request event resources,
-            trade in a verified student marketplace, and track approvals in one flow.
-          </p>
-          <div className="hero-actions">
-            <a href="#venues" className="btn btn-primary">
-              Book Venues &amp; Slots
-            </a>
-            <a href="#marketplace" className="btn btn-secondary">
-              Browse Marketplace
-            </a>
           </div>
-        </section>
+          <div className="sidebar-note"><span className="online-dot" /> Campus services are online</div>
+        </div>
+      </aside>
+
+      <main className="main-panel" id="top">
+        <header className="topbar">
+          <div><span className="breadcrumb">Campus Nexa</span><span className="breadcrumb-sep">/</span><strong>Dashboard</strong></div>
+          <div className="topbar-user"><span className="avatar">{roleView === "admin" ? "A" : "S"}</span><span><b>{roleView === "admin" ? "Admin Hub" : "Campus User"}</b><small>{roleView === "admin" ? "Administrator" : "Student workspace"}</small></span></div>
+        </header>
+        <div className="dashboard-content">
+          <section className="welcome-row">
+            <div><p className="eyebrow">YOUR CAMPUS DASHBOARD</p><h1>Your campus, all in one place.</h1><p>Find a space, join an event, or discover what your campus community has to offer.</p></div>
+            <a href="#venues" className="btn btn-primary">＋ <span>Make a request</span></a>
+          </section>
+
+          <section className="stats-grid" aria-label="Campus overview">
+            <article className="stat-card"><span className="stat-icon violet">▦</span><div><small>Campus venues</small><strong>03</strong><span>Spaces to book</span></div></article>
+            <article className="stat-card"><span className="stat-icon green">⚽</span><div><small>Sports facilities</small><strong>03</strong><span>Ready to reserve</span></div></article>
+            <article className="stat-card"><span className="stat-icon amber">◷</span><div><small>Upcoming events</small><strong>02</strong><span>Happening on campus</span></div></article>
+            <article className="stat-card"><span className="stat-icon blue">✓</span><div><small>My requests</small><strong>{requests.length.toString().padStart(2, "0")}</strong><span>Bookings &amp; inquiries</span></div></article>
+          </section>
 
         <div className="toolbar">
-          <input
-            type="search"
-            className="search-input"
-            placeholder="Search halls, pitches, calculators, events..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
+          <div className="toolbar-heading"><div><h2>Explore campus</h2><p>Browse spaces, services, and opportunities</p></div><label className="search-wrap"><span>⌕</span><input type="search" className="search-input" placeholder="Search campus..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} /></label></div>
           <div className="filter-pills">
             {tags.map((tag) => (
               <button
@@ -450,6 +446,10 @@ export default function App() {
             )}
           </div>
         </section>
+        </div>
+        <footer className="footer">
+          <p>Campus Nexa · CONNECT. ENGAGE. EXPERIENCE.</p>
+        </footer>
       </main>
 
       {activeResource && (
@@ -523,9 +523,6 @@ export default function App() {
         </div>
       )}
 
-      <footer className="footer">
-        <p>Campus Nexa · CONNECT. ENGAGE. EXPERIENCE.</p>
-      </footer>
     </div>
   );
 }
