@@ -1,0 +1,580 @@
+import { useMemo, useState } from "react";
+import "./App.css";
+
+const INITIAL_RESOURCES = [
+  // Venues (Class / Lecture / Seminar / Event)
+  {
+    id: "ven-1",
+    module: "venues",
+    title: "Main Lecture Hall B2",
+    tag: "Class Venue",
+    adminHub: "Hall / Class Admin",
+    description: "Projector, PA system, and seating for lectures, seminars, and clubs.",
+    meta: "Capacity: 120",
+    available: true,
+    blockedSlot: "10:00 AM – 12:00 PM (Timetable Class)",
+    actionLabel: "Book Venue",
+  },
+  {
+    id: "ven-2",
+    module: "venues",
+    title: "Innovation Hub Seminar Room",
+    tag: "Event & Tech",
+    adminHub: "Student Affairs / Estates Admin",
+    description: "Whiteboards, power outlets, and Wi-Fi for project demos and workshops.",
+    meta: "Capacity: 45",
+    available: true,
+    blockedSlot: "02:00 PM – 04:00 PM (Reserved)",
+    actionLabel: "Book Venue",
+  },
+  {
+    id: "ven-3",
+    module: "venues",
+    title: "Student Amphitheater",
+    tag: "Event Resource",
+    adminHub: "Student Affairs / Estates Admin",
+    description: "Open-air stage space + optional PA & chairs for campus events.",
+    meta: "Capacity: 300",
+    available: false,
+    blockedSlot: "All Day Today (Maintenance / Event)",
+    actionLabel: "Book Venue",
+  },
+
+  // Sports & Football Facilities
+  {
+    id: "spo-1",
+    module: "sports",
+    title: "Main Football Pitch",
+    tag: "Football Venue",
+    adminHub: "Sports Coordinator",
+    description: "Full-size grass pitch for inter-faculty matches and squad training.",
+    meta: "06:00 AM – 07:00 PM",
+    available: true,
+    blockedSlot: "04:00 PM – 06:00 PM (Varsity Training)",
+    actionLabel: "Reserve Slot",
+  },
+  {
+    id: "spo-2",
+    module: "sports",
+    title: "Indoor Basketball & Volleyball Court",
+    tag: "Indoor Court",
+    adminHub: "Sports Coordinator",
+    description: "Hardwood court for team drills, intramurals, and evening games.",
+    meta: "08:00 AM – 08:30 PM",
+    available: true,
+    blockedSlot: "01:00 PM – 02:30 PM (Club Practice)",
+    actionLabel: "Reserve Slot",
+  },
+  {
+    id: "spo-3",
+    module: "sports",
+    title: "Campus Athletics Track",
+    tag: "Fitness",
+    adminHub: "Sports Coordinator",
+    description: "400m running track and conditioning zone for verified students.",
+    meta: "06:00 AM – 07:30 PM",
+    available: true,
+    blockedSlot: "07:00 AM – 08:00 AM (Athletics Squad)",
+    actionLabel: "Reserve Slot",
+  },
+
+  // Student Marketplace (Verified P2P)
+  {
+    id: "mkt-1",
+    module: "marketplace",
+    title: "Scientific Calculator FX-991EX",
+    tag: "Electronics",
+    adminHub: "Marketplace Moderator",
+    description: "Tested for exams and engineering labs; includes slide cover.",
+    meta: "KES 1,800 · Verified Student",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Request Item",
+  },
+  {
+    id: "mkt-2",
+    module: "marketplace",
+    title: "4-Way Surge Extension & Desk Lamp",
+    tag: "Household / Hostel",
+    adminHub: "Marketplace Moderator",
+    description: "Ideal for hostel study desks; clean and ready for campus pickup.",
+    meta: "KES 1,200 · Verified Student",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Request Item",
+  },
+  {
+    id: "mkt-3",
+    module: "marketplace",
+    title: "Data Structures & Algorithms Notes",
+    tag: "Books & Notes",
+    adminHub: "Marketplace Moderator",
+    description: "Bound revision notes, complexity tables, and practice problems.",
+    meta: "KES 450 · Verified Student",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Request Item",
+  },
+
+  // News & Events
+  {
+    id: "nws-1",
+    module: "news",
+    title: "Annual Student Tech & Innovation Expo",
+    tag: "Campus Event",
+    adminHub: "Student Affairs / Estates Admin",
+    description: "Demo software systems, IoT builds, and student startup ideas.",
+    meta: "Friday · 09:00 AM",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "RSVP / Register",
+  },
+  {
+    id: "nws-2",
+    module: "news",
+    title: "Semester Exam & Unit Registration Notice",
+    tag: "Announcement",
+    adminHub: "Hall / Class Admin",
+    description: "Confirm registered units and exam venue allocations ahead of schedule.",
+    meta: "Academic Registry",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Log Inquiry",
+  },
+  {
+    id: "nws-3",
+    module: "news",
+    title: "Inter-Departmental Football Cup",
+    tag: "Sports Event",
+    adminHub: "Sports Coordinator",
+    description: "Submit team rosters and confirm fixture slots before Wednesday.",
+    meta: "Sports Complex",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Register Team",
+  },
+];
+
+const INITIAL_REQUESTS = [
+  {
+    id: "REQ-101",
+    resourceTitle: "Main Lecture Hall B2",
+    adminHub: "Hall / Class Admin",
+    requester: "Student Club Lead (Reg: IN13/00152/23)",
+    timeSlot: "02:00 PM – 04:00 PM",
+    notes: "Projector + mic check for coding workshop",
+    status: "Pending",
+    permitCode: null,
+  },
+];
+
+export default function App() {
+  const [roleView, setRoleView] = useState("user"); // "user" | "admin"
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedTag, setSelectedTag] = useState("All");
+  const [requests, setRequests] = useState(INITIAL_REQUESTS);
+
+  // Booking / Request Modal State
+  const [activeResource, setActiveResource] = useState(null);
+  const [requesterName, setRequesterName] = useState("");
+  const [timeSlot, setTimeSlot] = useState("02:00 PM – 04:00 PM");
+  const [notes, setNotes] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  const tags = useMemo(() => {
+    const unique = new Set(INITIAL_RESOURCES.map((item) => item.tag));
+    return ["All", ...unique];
+  }, []);
+
+  const filteredResources = useMemo(() => {
+    return INITIAL_RESOURCES.filter((item) => {
+      const matchesTag = selectedTag === "All" || item.tag === selectedTag;
+      const q = searchQuery.trim().toLowerCase();
+      const matchesQuery =
+        !q ||
+        item.title.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.tag.toLowerCase().includes(q);
+      return matchesTag && matchesQuery;
+    });
+  }, [searchQuery, selectedTag]);
+
+  function openRequestModal(resource) {
+    setActiveResource(resource);
+    setErrorMsg("");
+    setNotes("");
+  }
+
+  function closeModal() {
+    setActiveResource(null);
+    setErrorMsg("");
+  }
+
+  function handleSubmitRequest(e) {
+    e.preventDefault();
+    if (!activeResource) return;
+
+    if (!requesterName.trim()) {
+      setErrorMsg("Enter your name or student registration number to submit.");
+      return;
+    }
+
+    // Conflict check against blocked slot for time-based resources
+    if (
+      (activeResource.module === "venues" || activeResource.module === "sports") &&
+      activeResource.blockedSlot &&
+      activeResource.blockedSlot.toLowerCase().includes(timeSlot.toLowerCase())
+    ) {
+      setErrorMsg(
+        `Schedule conflict detected: ${activeResource.blockedSlot}. Pick another slot.`
+      );
+      return;
+    }
+
+    const newReq = {
+      id: `REQ-${Math.floor(102 + Math.random() * 898)}`,
+      resourceTitle: activeResource.title,
+      adminHub: activeResource.adminHub,
+      requester: requesterName.trim(),
+      timeSlot:
+        activeResource.module === "venues" || activeResource.module === "sports"
+          ? timeSlot
+          : "Standard Campus Slot",
+      notes: notes.trim() || "No extra equipment/notes specified",
+      status: "Pending",
+      permitCode: null,
+    };
+
+    setRequests((prev) => [newReq, ...prev]);
+    closeModal();
+  }
+
+  function handleDecision(reqId, decision) {
+    setRequests((prev) =>
+      prev.map((req) => {
+        if (req.id !== reqId) return req;
+        return {
+          ...req,
+          status: decision,
+          permitCode:
+            decision === "Approved"
+              ? `CN-PERMIT-${Math.floor(1000 + Math.random() * 9000)}`
+              : null,
+        };
+      })
+    );
+  }
+
+  const byModule = (mod) => filteredResources.filter((r) => r.module === mod);
+
+  return (
+    <div className="page">
+      <header className="navbar">
+        <a href="#top" className="brand">
+          <span className="brand-badge">CN</span>
+          <span>Campus Nexa</span>
+        </a>
+
+        <nav className="nav-links" aria-label="Primary Navigation">
+          <a href="#marketplace">Marketplace</a>
+          <a href="#venues">Venues</a>
+          <a href="#sports">Sports</a>
+          <a href="#news">News &amp; Events</a>
+          <a href="#requests">
+            Requests ({requests.length})
+          </a>
+        </nav>
+
+        <div className="role-switcher" role="group" aria-label="Switch Role View">
+          <button
+            type="button"
+            className={`role-btn ${roleView === "user" ? "active" : ""}`}
+            onClick={() => setRoleView("user")}
+          >
+            Campus User
+          </button>
+          <button
+            type="button"
+            className={`role-btn ${roleView === "admin" ? "active" : ""}`}
+            onClick={() => setRoleView("admin")}
+          >
+            Admin Hub
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section className="hero">
+          <p className="hero-slogan">CONNECT. ENGAGE. EXPERIENCE.</p>
+          <h1>Your All-in-One Campus Hub</h1>
+          <p>
+            Check clash-free lecture halls and sports slots, request event resources,
+            trade in a verified student marketplace, and track approvals in one flow.
+          </p>
+          <div className="hero-actions">
+            <a href="#venues" className="btn btn-primary">
+              Book Venues &amp; Slots
+            </a>
+            <a href="#marketplace" className="btn btn-secondary">
+              Browse Marketplace
+            </a>
+          </div>
+        </section>
+
+        <div className="toolbar">
+          <input
+            type="search"
+            className="search-input"
+            placeholder="Search halls, pitches, calculators, events..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          <div className="filter-pills">
+            {tags.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                className={`pill ${selectedTag === tag ? "active" : ""}`}
+                onClick={() => setSelectedTag(tag)}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <ModuleBlock
+          id="marketplace"
+          title="Student Marketplace (Verified P2P)"
+          subtitle="Buy and sell textbooks, electronics, and hostel essentials among verified students."
+          items={byModule("marketplace")}
+          onAction={openRequestModal}
+        />
+
+        <ModuleBlock
+          id="venues"
+          title="Class Venues & Event Resources"
+          subtitle="Check availability, avoid timetable clashes, and route requests to the right admin."
+          items={byModule("venues")}
+          onAction={openRequestModal}
+          alt
+        />
+
+        <ModuleBlock
+          id="sports"
+          title="Sports & Football Facilities"
+          subtitle="Reserve football pitches, indoor courts, and athletics tracks for training or matches."
+          items={byModule("sports")}
+          onAction={openRequestModal}
+        />
+
+        <ModuleBlock
+          id="news"
+          title="Campus News & Events"
+          subtitle="Stay up to date with expos, sports fixtures, and official registry announcements."
+          items={byModule("news")}
+          onAction={openRequestModal}
+          alt
+        />
+
+        <section id="requests" className="section">
+          <div className="section-header">
+            <h2>
+              {roleView === "admin"
+                ? "Campus Admin Hub — Approval Queue"
+                : "My Requests, Permits & Status Updates"}
+            </h2>
+            <p>
+              {roleView === "admin"
+                ? "Review routed requests by hub, approve to generate a permit, or reject with reason."
+                : "Track submitted requests, conflict checks, and generated booking permits."}
+            </p>
+          </div>
+
+          <div className="requests-box">
+            {requests.length === 0 ? (
+              <p>No requests submitted yet.</p>
+            ) : (
+              requests.map((req) => (
+                <div key={req.id} className="request-row">
+                  <div>
+                    <strong>
+                      {req.id} · {req.resourceTitle}
+                    </strong>
+                    <p>
+                      Routed to: <strong>{req.adminHub}</strong> · Slot: {req.timeSlot} ·
+                      By: {req.requester}
+                    </p>
+                    <p>Notes: {req.notes}</p>
+                    {req.permitCode && (
+                      <div className="permit-box">
+                        Permit Issued: <strong>{req.permitCode}</strong>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="request-actions">
+                    <span
+                      className={`status-badge ${
+                        req.status === "Approved"
+                          ? "status-available"
+                          : req.status === "Rejected"
+                          ? "status-busy"
+                          : "status-pending"
+                      }`}
+                    >
+                      {req.status}
+                    </span>
+
+                    {roleView === "admin" && req.status === "Pending" && (
+                      <>
+                        <button
+                          type="button"
+                          className="btn-approve"
+                          onClick={() => handleDecision(req.id, "Approved")}
+                        >
+                          Approve &amp; Issue Permit
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-reject"
+                          onClick={() => handleDecision(req.id, "Rejected")}
+                        >
+                          Reject
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+      </main>
+
+      {activeResource && (
+        <div className="modal-backdrop" onClick={closeModal}>
+          <form
+            className="modal-card"
+            onClick={(e) => e.stopPropagation()}
+            onSubmit={handleSubmitRequest}
+          >
+            <div>
+              <span className="card-tag">Routes to: {activeResource.adminHub}</span>
+              <h3 style={{ marginTop: "0.5rem" }}>{activeResource.title}</h3>
+              <p>{activeResource.description}</p>
+            </div>
+
+            {errorMsg && <div className="alert-error">{errorMsg}</div>}
+
+            <label className="form-field">
+              Your Name / Student ID
+              <input
+                type="text"
+                className="text-input"
+                placeholder="e.g., Austine Ouma · IN13/00152/23"
+                value={requesterName}
+                onChange={(e) => setRequesterName(e.target.value)}
+              />
+            </label>
+
+            {(activeResource.module === "venues" ||
+              activeResource.module === "sports") && (
+              <label className="form-field">
+                Preferred Time Slot
+                <select
+                  className="select-input"
+                  value={timeSlot}
+                  onChange={(e) => setTimeSlot(e.target.value)}
+                >
+                  <option value="08:00 AM – 10:00 AM">08:00 AM – 10:00 AM</option>
+                  <option value="10:00 AM – 12:00 PM">10:00 AM – 12:00 PM</option>
+                  <option value="02:00 PM – 04:00 PM">02:00 PM – 04:00 PM</option>
+                  <option value="04:00 PM – 06:00 PM">04:00 PM – 06:00 PM</option>
+                </select>
+              </label>
+            )}
+
+            <label className="form-field">
+              Equipment / Purpose / Notes
+              <input
+                type="text"
+                className="text-input"
+                placeholder="e.g., Projector, PA system, chairs, or pickup time"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
+            </label>
+
+            <div className="request-actions" style={{ justifyContent: "flex-end" }}>
+              <button
+                type="button"
+                className="btn"
+                style={{ borderColor: "#cbd5e1" }}
+                onClick={closeModal}
+              >
+                Cancel
+              </button>
+              <button type="submit" className="btn btn-primary">
+                Check &amp; Submit Request
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      <footer className="footer">
+        <p>Campus Nexa · CONNECT. ENGAGE. EXPERIENCE.</p>
+      </footer>
+    </div>
+  );
+}
+
+function ModuleBlock({ id, title, subtitle, items, onAction, alt = false }) {
+  return (
+    <section id={id} className={alt ? "section section-alt" : "section"}>
+      <div className="section-header">
+        <h2>{title}</h2>
+        <p>{subtitle}</p>
+      </div>
+
+      {items.length === 0 ? (
+        <p>No items match your current filter.</p>
+      ) : (
+        <div className="grid">
+          {items.map((item) => (
+            <article key={item.id} className="card">
+              <div>
+                <div className="card-top">
+                  <span className="card-tag">{item.tag}</span>
+                  <span
+                    className={`status-badge ${
+                      item.available ? "status-available" : "status-busy"
+                    }`}
+                  >
+                    {item.available ? "Available" : "Unavailable"}
+                  </span>
+                </div>
+                <h3 style={{ marginTop: "0.7rem" }}>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+
+              <div>
+                <div className="card-meta">{item.meta}</div>
+                <button
+                  type="button"
+                  className="card-btn"
+                  style={{ marginTop: "0.75rem" }}
+                  disabled={!item.available}
+                  onClick={() => onAction(item)}
+                >
+                  {item.available ? item.actionLabel : "Currently Unavailable"}
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
