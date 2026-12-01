@@ -33,6 +33,133 @@ const INITIAL_RESOURCES = [
     blockedSlot: "",
     actionLabel: "Request Lab Access",
   })),
+  ...[5, 6].map((lab) => ({
+    id: `computer-lab-${lab}-school-mess-route`,
+    module: "venues",
+    building: "Computer Labs",
+    floor: "Floor not specified",
+    title: `Lab ${lab}`,
+    tag: "Laboratory",
+    adminHub: "Lab / Class Admin",
+    description: `Computer Lab ${lab}, on the way to the School Mess.`,
+    meta: "On the way to the School Mess",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Request Lab Access",
+  })),
+  ...[20, 26, 22, 24].map((hall) => ({
+    id: `law-school-lh-${hall}`,
+    module: "venues",
+    building: "Law School",
+    floor: "Floor not specified",
+    title: `LH ${hall}`,
+    tag: "Lecture Hall",
+    adminHub: "Hall / Class Admin",
+    description: `Lecture Hall ${hall} in the Law School.`,
+    meta: "Law School",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Request Booking",
+  })),
+  ...[33, 38].map((hall) => ({
+    id: `agriculture-lh-${hall}`,
+    module: "venues",
+    building: "School of Agriculture",
+    floor: "Floor not specified",
+    title: `LH ${hall}`,
+    tag: "Lecture Hall",
+    adminHub: "Hall / Class Admin",
+    description: `Lecture Hall ${hall} in the School of Agriculture.`,
+    meta: "School of Agriculture",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Request Booking",
+  })),
+  {
+    id: "old-amphitheater-at",
+    module: "venues",
+    building: "Old Amphitheater",
+    floor: "Floor not specified",
+    title: "AT",
+    tag: "Lecture Hall",
+    adminHub: "Hall / Class Admin",
+    description: "AT is the large hall in the Old Amphitheater. Reserved for SDA on Saturdays and Catholic Mass on Sunday mornings.",
+    meta: "Old Amphitheater",
+    available: true,
+    blockedSlot: "",
+    recurringBlocks: {
+      Saturday: { allDay: true, label: "Reserved for SDA" },
+      Sunday: { slots: [0, 1, 2], label: "Catholic Mass, approximately 8:00 AM–2:00 PM" },
+    },
+    actionLabel: "Request Booking",
+  },
+  ...[
+    { title: "PVG", floor: "Ground Floor" },
+    { title: "PV1", floor: "First Floor" },
+    { title: "PV2", floor: "Second Floor" },
+  ].map(({ title, floor }) => ({
+    id: `pavilion-${title.toLowerCase()}`,
+    module: "venues",
+    building: "Pavilion",
+    floor,
+    title,
+    tag: "Class Venue",
+    adminHub: "Hall / Class Admin",
+    description: `${title} is on the ${floor.toLowerCase()} of the Pavilion.`,
+    meta: `Pavilion · ${floor}`,
+    available: true,
+    blockedSlot: "",
+    recurringBlocks: {
+      Sunday: { slots: [0, 1, 2], label: "Reserved for CU, approximately 8:00 AM–2:00 PM" },
+    },
+    actionLabel: "Request Booking",
+  })),
+  {
+    id: "school-hospital-annex-sagini-hall",
+    module: "venues",
+    building: "School Hospital (Annex)",
+    floor: "Floor not specified",
+    title: "Sagini Hall",
+    tag: "Class Venue",
+    adminHub: "Hall / Class Admin",
+    description: "A simple roofed hall near the School Hospital (Annex).",
+    meta: "Simple roofed hall · Near School Hospital (Annex)",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Request Booking",
+  },
+  {
+    id: "c-block-new-amphitheater",
+    module: "venues",
+    building: "C Block",
+    floor: "Ground & First Floors",
+    title: "New Amphitheater",
+    tag: "Event Resource",
+    adminHub: "Student Affairs / Estates Admin",
+    description: "The New Amphitheater in C Block spans the ground and first floors.",
+    meta: "C Block · Ground to First Floor",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Request Venue",
+  },
+  ...[
+    { title: "CG1", floor: "Ground Floor" },
+    { title: "C22", floor: "Second Floor" },
+    { title: "C31", floor: "Third Floor" },
+  ].map((room) => ({
+    id: `c-block-${room.title.toLowerCase()}`,
+    module: "venues",
+    building: "C Block",
+    floor: room.floor,
+    title: room.title,
+    tag: "Class Venue",
+    adminHub: "Hall / Class Admin",
+    description: `${room.title} is a venue on the ${room.floor.toLowerCase()} of C Block.`,
+    meta: `C Block · ${room.floor}`,
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Request Booking",
+  })),
   {
     id: "ven-1",
     module: "venueArchive",
@@ -77,7 +204,7 @@ const INITIAL_RESOURCES = [
     title: "Main Football Pitch",
     tag: "Football Venue",
     adminHub: "Sports Coordinator",
-    description: "Full-size grass pitch for inter-faculty matches and squad training.",
+    description: "The main football ground in front of the Pavilion.",
     meta: "06:00 AM – 07:00 PM",
     available: true,
     blockedSlot: "04:00 PM – 06:00 PM (Varsity Training)",
@@ -86,10 +213,10 @@ const INITIAL_RESOURCES = [
   {
     id: "spo-2",
     module: "sports",
-    title: "Indoor Basketball & Volleyball Court",
-    tag: "Indoor Court",
+    title: "Volleyball Courts (2)",
+    tag: "Volleyball Venue",
     adminHub: "Sports Coordinator",
-    description: "Hardwood court for team drills, intramurals, and evening games.",
+    description: "Two volleyball grounds with two nets, beside the main football pitch in front of the Pavilion.",
     meta: "08:00 AM – 08:30 PM",
     available: true,
     blockedSlot: "01:00 PM – 02:30 PM (Club Practice)",
@@ -208,6 +335,10 @@ const VENUE_TIME_SLOTS = [
   "07:00 PM – 10:00 PM · Flexible duration",
 ];
 
+function getRecurringBlock(item, day) {
+  return item.recurringBlocks?.[day] ?? null;
+}
+
 const SPORTS_TIME_SLOTS = [
   "08:00 AM – 10:00 AM",
   "10:00 AM – 12:00 PM",
@@ -267,6 +398,15 @@ export default function App() {
     if (!requesterName.trim()) {
       setErrorMsg("Enter your name or student registration number to submit.");
       return;
+    }
+
+    if (activeResource.module === "venues") {
+      const recurringBlock = getRecurringBlock(activeResource, selectedDay);
+      const slotIndex = VENUE_TIME_SLOTS.indexOf(timeSlot);
+      if (recurringBlock?.allDay || recurringBlock?.slots?.includes(slotIndex)) {
+        setErrorMsg(`Schedule conflict: ${recurringBlock.label}. Pick another day or time.`);
+        return;
+      }
     }
 
     // Conflict check against blocked slot for time-based resources
@@ -366,7 +506,7 @@ export default function App() {
             <>
               <section className="welcome-row tab-welcome">
                 <div><p className="eyebrow">CAMPUS SPACES</p><h1>Find your next venue.</h1><p>Explore lecture halls and event spaces, check availability, and send a booking request.</p></div>
-                <div className="venue-summary"><span className="online-dot" /><b>{INITIAL_RESOURCES.filter((item) => item.module === "venues" && item.available).length} spaces available</b><small>{selectedDay} · 5 floors and ground floor</small></div>
+                <div className="venue-summary"><span className="online-dot" /><b>{INITIAL_RESOURCES.filter((item) => item.module === "venues" && item.available).length} spaces available</b><small>{selectedDay} · Tuition Complex &amp; C Block</small></div>
               </section>
               <section className="venue-toolbar" aria-label="Filter class venues">
                 <div className="availability-controls">
@@ -388,7 +528,7 @@ export default function App() {
                   ))}
                 </div>
               </section>
-              <ModuleBlock id="venues" title="Tuition Complex (TC)" subtitle="Lecture halls are grouped by floor, with mini lecture halls on floors three through five. The computer, science, and chemistry labs are on the ground floor." items={byModule("venues")} onAction={openRequestModal} groupByFloor />
+              <ModuleBlock id="venues" title="Campus venues" subtitle="Browse available buildings by floor, with a day choice for weekday classes and weekend student activities." items={byModule("venues")} onAction={openRequestModal} groupByFloor groupByBuilding selectedDay={selectedDay} />
             </>
           ) : (
             <>
@@ -398,7 +538,7 @@ export default function App() {
           </section>
 
           <section className="stats-grid" aria-label="Campus overview">
-            <article className="stat-card"><span className="stat-icon violet">▦</span><div><small>Tuition Complex</small><strong>{INITIAL_RESOURCES.filter((item) => item.module === "venues").length.toString().padStart(2, "0")}</strong><span>Halls &amp; ground-floor labs</span></div></article>
+            <article className="stat-card"><span className="stat-icon violet">▦</span><div><small>Campus venues</small><strong>{INITIAL_RESOURCES.filter((item) => item.module === "venues").length.toString().padStart(2, "0")}</strong><span>Across 2 buildings</span></div></article>
             <article className="stat-card"><span className="stat-icon green">⚽</span><div><small>Sports facilities</small><strong>03</strong><span>Ready to reserve</span></div></article>
             <article className="stat-card"><span className="stat-icon amber">◷</span><div><small>Upcoming events</small><strong>02</strong><span>Happening on campus</span></div></article>
             <article className="stat-card"><span className="stat-icon blue">✓</span><div><small>My requests</small><strong>{requests.length.toString().padStart(2, "0")}</strong><span>Bookings &amp; inquiries</span></div></article>
@@ -435,6 +575,7 @@ export default function App() {
           items={byModule("venues")}
           onAction={openRequestModal}
           groupByFloor
+          groupByBuilding
           alt
         />
 
@@ -624,38 +765,58 @@ export default function App() {
   );
 }
 
-function ModuleBlock({ id, title, subtitle, items, onAction, alt = false, groupByFloor = false }) {
+function ModuleBlock({ id, title, subtitle, items, onAction, alt = false, groupByFloor = false, groupByBuilding = false, selectedDay }) {
   const renderCards = (cards) => (
     <div className="grid">
       {cards.map((item) => (
+        (() => {
+        const recurringBlock = selectedDay ? getRecurringBlock(item, selectedDay) : null;
+        const unavailable = !item.available || recurringBlock?.allDay;
+        const partiallyBooked = !unavailable && recurringBlock?.slots?.length > 0;
+        return (
         <article key={item.id} className="card">
           <div>
             <div className="card-top">
               <span className="card-tag">{item.tag}</span>
-              <span className={`status-badge ${item.available ? "status-available" : "status-busy"}`}>
-                {item.available ? "Available" : "Unavailable"}
+              <span className={`status-badge ${unavailable ? "status-busy" : "status-available"}`}>
+                {unavailable ? "Unavailable" : partiallyBooked ? "Partially booked" : "Available"}
               </span>
             </div>
             <h3 style={{ marginTop: "0.7rem" }}>{item.title}</h3>
             <p>{item.description}</p>
+            {recurringBlock && <p className="card-meta">{recurringBlock.label}</p>}
           </div>
           <div>
             <div className="card-meta">{item.meta}</div>
-            <button type="button" className="card-btn" style={{ marginTop: "0.75rem" }} disabled={!item.available} onClick={() => onAction(item)}>
-              {item.available ? item.actionLabel : "Currently Unavailable"}
+            <button type="button" className="card-btn" style={{ marginTop: "0.75rem" }} disabled={unavailable} onClick={() => onAction(item)}>
+              {unavailable ? "Currently Unavailable" : item.actionLabel}
             </button>
           </div>
         </article>
+        );
+        })()
       ))}
     </div>
   );
 
-  const floors = groupByFloor
-    ? [...new Set(items.map((item) => item.floor))].sort((a, b) => {
-        const order = ["Ground Floor", "First Floor", "Second Floor", "Third Floor", "Fourth Floor", "Fifth Floor"];
-        return order.indexOf(a) - order.indexOf(b);
-      })
-    : [];
+  const renderFloorGroups = (floorItems) => {
+    const order = ["Ground Floor", "Ground & First Floors", "First Floor", "Second Floor", "Third Floor", "Fourth Floor", "Fifth Floor"];
+    const floors = [...new Set(floorItems.map((item) => item.floor))].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    return (
+      <div className="floor-groups">
+        {floors.map((floor) => {
+          const rooms = floorItems.filter((item) => item.floor === floor);
+          return (
+            <section className="venue-floor" key={floor} aria-label={floor}>
+              <div className="floor-heading"><h4>{floor}</h4><span>{rooms.length} spaces</span></div>
+              {renderCards(rooms)}
+            </section>
+          );
+        })}
+      </div>
+    );
+  };
+  const buildings = groupByBuilding ? [...new Set(items.map((item) => item.building))] : [];
 
   return (
     <section id={id} className={alt ? "section section-alt" : "section"}>
@@ -666,15 +827,27 @@ function ModuleBlock({ id, title, subtitle, items, onAction, alt = false, groupB
 
       {items.length === 0 ? (
         <p>No items match your current filter.</p>
-      ) : groupByFloor ? (
-        <div className="floor-groups">
-          {floors.map((floor) => (
-            <section className="venue-floor" key={floor} aria-label={floor}>
-              <div className="floor-heading"><h3>{floor}</h3><span>{items.filter((item) => item.floor === floor).length} spaces</span></div>
-              {renderCards(items.filter((item) => item.floor === floor))}
-            </section>
-          ))}
+      ) : groupByBuilding ? (
+        <div className="building-groups">
+          {buildings.map((building) => {
+            const buildingItems = items.filter((item) => item.building === building);
+            const floorCounts = buildingItems.reduce((counts, item) => {
+              counts[item.floor] = (counts[item.floor] ?? 0) + 1;
+              return counts;
+            }, {});
+            const hasMultipleVenuesOnAFloor = buildingItems.some((item) =>
+              item.floor !== "Floor not specified" && floorCounts[item.floor] > 1
+            );
+            return (
+              <section className="venue-building" key={building}>
+                <div className="building-heading"><h3>{building}</h3><span>{buildingItems.length} venues</span></div>
+                {groupByFloor && hasMultipleVenuesOnAFloor ? renderFloorGroups(buildingItems) : renderCards(buildingItems)}
+              </section>
+            );
+          })}
         </div>
+      ) : groupByFloor ? (
+        renderFloorGroups(items)
       ) : (
         renderCards(items)
       )}
