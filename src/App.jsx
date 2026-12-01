@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
 import "./App.css";
 
 const INITIAL_RESOURCES = [
@@ -13,7 +13,7 @@ const INITIAL_RESOURCES = [
       tag: hall > 3 ? "Mini Lecture Hall" : "Class Venue",
       adminHub: "Hall / Class Admin",
       description: `${hall > 3 ? "Mini lecture hall" : "Lecture hall"} ${hall} on the ${["", "first", "second", "third", "fourth", "fifth"][floor]} floor of the Tuition Complex.`,
-      meta: `Tuition Complex · ${["", "1st", "2nd", "3rd", "4th", "5th"][floor]} Floor`,
+      meta: `Tuition Complex Â· ${["", "1st", "2nd", "3rd", "4th", "5th"][floor]} Floor`,
       available: true,
       blockedSlot: "",
       actionLabel: "Request Booking",
@@ -28,7 +28,7 @@ const INITIAL_RESOURCES = [
     tag: "Laboratory",
     adminHub: "Lab / Class Admin",
     description: `${lab} on the ground floor of the Tuition Complex.`,
-    meta: "Tuition Complex · Ground Floor",
+    meta: "Tuition Complex Â· Ground Floor",
     available: true,
     blockedSlot: "",
     actionLabel: "Request Lab Access",
@@ -89,7 +89,7 @@ const INITIAL_RESOURCES = [
     blockedSlot: "",
     recurringBlocks: {
       Saturday: { allDay: true, label: "Reserved for SDA" },
-      Sunday: { slots: [0, 1, 2], label: "Catholic Mass, approximately 8:00 AM–2:00 PM" },
+      Sunday: { slots: [0, 1, 2], label: "Catholic Mass, approximately 8:00 AMâ€“2:00 PM" },
     },
     actionLabel: "Request Booking",
   },
@@ -106,11 +106,11 @@ const INITIAL_RESOURCES = [
     tag: "Class Venue",
     adminHub: "Hall / Class Admin",
     description: `${title} is on the ${floor.toLowerCase()} of the Pavilion.`,
-    meta: `Pavilion · ${floor}`,
+    meta: `Pavilion Â· ${floor}`,
     available: true,
     blockedSlot: "",
     recurringBlocks: {
-      Sunday: { slots: [0, 1, 2], label: "Reserved for CU, approximately 8:00 AM–2:00 PM" },
+      Sunday: { slots: [0, 1, 2], label: "Reserved for CU, approximately 8:00 AMâ€“2:00 PM" },
     },
     actionLabel: "Request Booking",
   })),
@@ -123,7 +123,7 @@ const INITIAL_RESOURCES = [
     tag: "Class Venue",
     adminHub: "Hall / Class Admin",
     description: "A simple roofed hall near the School Hospital (Annex).",
-    meta: "Simple roofed hall · Near School Hospital (Annex)",
+    meta: "Simple roofed hall Â· Near School Hospital (Annex)",
     available: true,
     blockedSlot: "",
     actionLabel: "Request Booking",
@@ -137,7 +137,7 @@ const INITIAL_RESOURCES = [
     tag: "Event Resource",
     adminHub: "Student Affairs / Estates Admin",
     description: "The New Amphitheater in C Block spans the ground and first floors.",
-    meta: "C Block · Ground to First Floor",
+    meta: "C Block Â· Ground to First Floor",
     available: true,
     blockedSlot: "",
     actionLabel: "Request Venue",
@@ -155,7 +155,7 @@ const INITIAL_RESOURCES = [
     tag: "Class Venue",
     adminHub: "Hall / Class Admin",
     description: `${room.title} is a venue on the ${room.floor.toLowerCase()} of C Block.`,
-    meta: `C Block · ${room.floor}`,
+    meta: `C Block Â· ${room.floor}`,
     available: true,
     blockedSlot: "",
     actionLabel: "Request Booking",
@@ -169,7 +169,7 @@ const INITIAL_RESOURCES = [
     description: "Projector, PA system, and seating for lectures, seminars, and clubs.",
     meta: "Capacity: 120",
     available: true,
-    blockedSlot: "10:00 AM – 12:00 PM (Timetable Class)",
+    blockedSlot: "10:00 AM â€“ 12:00 PM (Timetable Class)",
     actionLabel: "Book Venue",
   },
   {
@@ -181,7 +181,7 @@ const INITIAL_RESOURCES = [
     description: "Whiteboards, power outlets, and Wi-Fi for project demos and workshops.",
     meta: "Capacity: 45",
     available: true,
-    blockedSlot: "02:00 PM – 04:00 PM (Reserved)",
+    blockedSlot: "02:00 PM â€“ 04:00 PM (Reserved)",
     actionLabel: "Book Venue",
   },
   {
@@ -205,9 +205,9 @@ const INITIAL_RESOURCES = [
     tag: "Football Venue",
     adminHub: "Sports Coordinator",
     description: "The main football ground in front of the Pavilion.",
-    meta: "06:00 AM – 07:00 PM",
+    meta: "06:00 AM â€“ 07:00 PM",
     available: true,
-    blockedSlot: "04:00 PM – 06:00 PM (Varsity Training)",
+    blockedSlot: "04:00 PM â€“ 06:00 PM (Varsity Training)",
     actionLabel: "Reserve Slot",
   },
   {
@@ -217,9 +217,33 @@ const INITIAL_RESOURCES = [
     tag: "Volleyball Venue",
     adminHub: "Sports Coordinator",
     description: "Two volleyball grounds with two nets, beside the main football pitch in front of the Pavilion.",
-    meta: "08:00 AM – 08:30 PM",
+    meta: "08:00 AM â€“ 08:30 PM",
     available: true,
-    blockedSlot: "01:00 PM – 02:30 PM (Club Practice)",
+    blockedSlot: "01:00 PM â€“ 02:30 PM (Club Practice)",
+    actionLabel: "Reserve Slot",
+  },
+  {
+    id: "spo-5",
+    module: "sports",
+    title: "Basketball Court",
+    tag: "Basketball Venue",
+    adminHub: "Sports Coordinator",
+    description: "In front of the Pavilion, before the running track and main field.",
+    meta: "In front of the Pavilion",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Reserve Slot",
+  },
+  {
+    id: "spo-6",
+    module: "sports",
+    title: "Roll Ball & Tennis Training Ground",
+    tag: "Roll Ball / Tennis",
+    adminHub: "Sports Coordinator",
+    description: "To the left of the basketball court; shared for Roll Ball training and tennis.",
+    meta: "Left of the basketball court",
+    available: true,
+    blockedSlot: "",
     actionLabel: "Reserve Slot",
   },
   {
@@ -228,11 +252,35 @@ const INITIAL_RESOURCES = [
     title: "Campus Athletics Track",
     tag: "Fitness",
     adminHub: "Sports Coordinator",
-    description: "400m running track and conditioning zone for verified students.",
-    meta: "06:00 AM – 07:30 PM",
+    description: "The running track is in front of the Pavilion, after the basketball court and before the main field.",
+    meta: "06:00 AM â€“ 07:30 PM",
     available: true,
-    blockedSlot: "07:00 AM – 08:00 AM (Athletics Squad)",
+    blockedSlot: "07:00 AM â€“ 08:00 AM (Athletics Squad)",
     actionLabel: "Reserve Slot",
+  },
+  {
+    id: "spo-4",
+    module: "sports",
+    title: "Hockey Ground",
+    tag: "Hockey Venue",
+    adminHub: "Sports Coordinator",
+    description: "At the far end, by the staircases at the field exit toward the main gate.",
+    meta: "Near the field exit toward the main gate",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Reserve Slot",
+  },
+  {
+    id: "spo-7",
+    module: "sports",
+    title: "Karate Training",
+    tag: "Martial Arts",
+    adminHub: "Sports Coordinator",
+    description: "Karate training held in LH 38 at the School of Agriculture.",
+    meta: "Usually 5:00 PMâ€“7:00 PM",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Request Training Details",
   },
 
   // Student Marketplace (Verified P2P)
@@ -243,7 +291,7 @@ const INITIAL_RESOURCES = [
     tag: "Electronics",
     adminHub: "Marketplace Moderator",
     description: "Tested for exams and engineering labs; includes slide cover.",
-    meta: "KES 1,800 · Verified Student",
+    meta: "KES 1,800 Â· Verified Student",
     available: true,
     blockedSlot: "",
     actionLabel: "Request Item",
@@ -255,7 +303,7 @@ const INITIAL_RESOURCES = [
     tag: "Household / Hostel",
     adminHub: "Marketplace Moderator",
     description: "Ideal for hostel study desks; clean and ready for campus pickup.",
-    meta: "KES 1,200 · Verified Student",
+    meta: "KES 1,200 Â· Verified Student",
     available: true,
     blockedSlot: "",
     actionLabel: "Request Item",
@@ -267,7 +315,7 @@ const INITIAL_RESOURCES = [
     tag: "Books & Notes",
     adminHub: "Marketplace Moderator",
     description: "Bound revision notes, complexity tables, and practice problems.",
-    meta: "KES 450 · Verified Student",
+    meta: "KES 450 Â· Verified Student",
     available: true,
     blockedSlot: "",
     actionLabel: "Request Item",
@@ -281,7 +329,7 @@ const INITIAL_RESOURCES = [
     tag: "Campus Event",
     adminHub: "Student Affairs / Estates Admin",
     description: "Demo software systems, IoT builds, and student startup ideas.",
-    meta: "Friday · 09:00 AM",
+    meta: "Friday Â· 09:00 AM",
     available: true,
     blockedSlot: "",
     actionLabel: "RSVP / Register",
@@ -310,6 +358,42 @@ const INITIAL_RESOURCES = [
     blockedSlot: "",
     actionLabel: "Register Team",
   },
+  {
+    id: "nws-4",
+    module: "news",
+    title: "Typical Academic Calendar Periods",
+    tag: "Academic Calendar",
+    adminHub: "Academic Registry",
+    description: "The first semester usually begins in late August or early September, the second semester usually begins in January, and graduation is usually held in mid-to-late December. During graduation, first-year admission week, and the full following week for Freshers Orientation, PV facilities and sports grounds around the Pavilion and main field are reserved, with no other activities in those areas. Sports venues away from the Pavilion and main field area, such as the Hockey Ground, are excluded from these reservations. Cultural Week usually takes place during the first month of the second semester; it occupies the Pavilion and Basketball Court while the main field remains available.",
+    meta: "Usual schedule Â· Confirm exact dates with the Academic Registry",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "Log Inquiry",
+  },
+  {
+    id: "nws-5",
+    module: "news",
+    title: "Freshers Night",
+    tag: "Campus Event",
+    adminHub: "Student Affairs / Estates Admin",
+    description: "An evening event on the final day of Freshers Orientation, using the same Pavilion and nearby sports grounds as Orientation.",
+    meta: "Final day of Freshers Orientation Â· Evening",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "RSVP / Register",
+  },
+  {
+    id: "nws-6",
+    module: "news",
+    title: "Cultural Week",
+    tag: "Campus Event",
+    adminHub: "Student Affairs / Estates Admin",
+    description: "Usually held during the first month of the second semester. The event uses the Pavilion and Basketball Court; the main field remains available.",
+    meta: "Usually during the first month of second semester",
+    available: true,
+    blockedSlot: "",
+    actionLabel: "RSVP / Register",
+  },
 ];
 
 const INITIAL_REQUESTS = [
@@ -319,7 +403,7 @@ const INITIAL_REQUESTS = [
     adminHub: "Hall / Class Admin",
     requester: "Student Club Lead (Reg: IN13/00152/23)",
     day: "Monday",
-    timeSlot: "02:00 PM – 04:00 PM",
+    timeSlot: "02:00 PM â€“ 04:00 PM",
     notes: "Projector + mic check for coding workshop",
     status: "Pending",
     permitCode: null,
@@ -327,12 +411,12 @@ const INITIAL_REQUESTS = [
 ];
 
 const VENUE_TIME_SLOTS = [
-  "09:00 AM – 11:00 AM",
-  "11:00 AM – 01:00 PM",
-  "01:00 PM – 03:00 PM",
-  "03:00 PM – 05:00 PM",
-  "05:00 PM – 07:00 PM",
-  "07:00 PM – 10:00 PM · Flexible duration",
+  "09:00 AM â€“ 11:00 AM",
+  "11:00 AM â€“ 01:00 PM",
+  "01:00 PM â€“ 03:00 PM",
+  "03:00 PM â€“ 05:00 PM",
+  "05:00 PM â€“ 07:00 PM",
+  "07:00 PM â€“ 10:00 PM Â· Flexible duration",
 ];
 
 function getRecurringBlock(item, day) {
@@ -340,15 +424,22 @@ function getRecurringBlock(item, day) {
 }
 
 const SPORTS_TIME_SLOTS = [
-  "08:00 AM – 10:00 AM",
-  "10:00 AM – 12:00 PM",
-  "02:00 PM – 04:00 PM",
-  "04:00 PM – 06:00 PM",
+  "08:00 AM â€“ 10:00 AM",
+  "10:00 AM â€“ 12:00 PM",
+  "02:00 PM â€“ 04:00 PM",
+  "04:00 PM â€“ 06:00 PM",
 ];
 
 export default function App() {
   const [roleView, setRoleView] = useState("user"); // "user" | "admin"
-  const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTab] = useState(() => {
+    try {
+      const savedTab = window.localStorage.getItem("campus-nexa-active-tab");
+      return ["overview", "venues", "sports", "marketplace", "news", "requests"].includes(savedTab) ? savedTab : "overview";
+    } catch {
+      return "overview";
+    }
+  });
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTag, setSelectedTag] = useState("All");
   const [requests, setRequests] = useState(INITIAL_REQUESTS);
@@ -361,10 +452,17 @@ export default function App() {
   const [notes, setNotes] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
 
-  const tags = useMemo(() => {
-    const unique = new Set(INITIAL_RESOURCES.filter((item) => item.module !== "venueArchive").map((item) => item.tag));
-    return ["All", ...unique];
-  }, []);
+  function navigateToTab(tab) {
+    setActiveTab(tab);
+    try {
+      window.localStorage.setItem("campus-nexa-active-tab", tab);
+    } catch {
+      // Keep tab navigation working when browser storage is unavailable.
+    }
+    setSelectedTag("All");
+    setSearchQuery("");
+    window.scrollTo(0, 0);
+  }
 
   const filteredResources = useMemo(() => {
     return INITIAL_RESOURCES.filter((item) => {
@@ -467,12 +565,12 @@ export default function App() {
         </a>
         <p className="sidebar-label">WORKSPACE</p>
         <nav className="sidebar-nav" aria-label="Primary Navigation">
-          <button type="button" className={`nav-item nav-tab ${activeTab === "overview" ? "selected" : ""}`} onClick={() => { setActiveTab("overview"); setSelectedTag("All"); }}><span>⌂</span> Overview</button>
-          <button type="button" className={`nav-item nav-tab ${activeTab === "venues" ? "selected" : ""}`} onClick={() => { setActiveTab("venues"); setSelectedTag("All"); }}><span>▦</span> Class venues</button>
-          <a className="nav-item" href="#sports"><span>⚽</span> Sports facilities</a>
-          <a className="nav-item" href="#marketplace"><span>▤</span> Marketplace</a>
-          <a className="nav-item" href="#news"><span>◷</span> Events &amp; news</a>
-          <a className="nav-item" href="#requests"><span>✓</span> My requests <em>{requests.length}</em></a>
+          <button type="button" className={`nav-item nav-tab ${activeTab === "overview" ? "selected" : ""}`} onClick={() => navigateToTab("overview")}><DashboardIcon name="home" /> Overview</button>
+          <button type="button" className={`nav-item nav-tab ${activeTab === "venues" ? "selected" : ""}`} onClick={() => navigateToTab("venues")}><DashboardIcon name="venues" /> Class venues</button>
+          <button type="button" className={`nav-item nav-tab ${activeTab === "sports" ? "selected" : ""}`} onClick={() => navigateToTab("sports")}><DashboardIcon name="sports" /> Sports facilities</button>
+          <button type="button" className={`nav-item nav-tab ${activeTab === "marketplace" ? "selected" : ""}`} onClick={() => navigateToTab("marketplace")}><DashboardIcon name="marketplace" /> Marketplace</button>
+          <button type="button" className={`nav-item nav-tab ${activeTab === "news" ? "selected" : ""}`} onClick={() => navigateToTab("news")}><DashboardIcon name="news" /> Events &amp; news</button>
+          <button type="button" className={`nav-item nav-tab ${activeTab === "requests" ? "selected" : ""}`} onClick={() => navigateToTab("requests")}><DashboardIcon name="requests" /> My requests <em>{requests.length}</em></button>
         </nav>
         <div className="sidebar-bottom">
           <div className="role-caption">VIEW AS</div>
@@ -498,7 +596,7 @@ export default function App() {
 
       <main className="main-panel" id="top">
         <header className="topbar">
-          <div><span className="breadcrumb">Campus Nexa</span><span className="breadcrumb-sep">/</span><strong>{activeTab === "venues" ? "Class venues" : "Dashboard"}</strong></div>
+          <div><span className="breadcrumb">Campus Nexa</span><span className="breadcrumb-sep">/</span><strong>{{ overview: "Dashboard", venues: "Class venues", sports: "Sports facilities", marketplace: "Marketplace", news: "Events & news", requests: "My requests" }[activeTab]}</strong></div>
           <div className="topbar-user"><span className="avatar">{roleView === "admin" ? "A" : "S"}</span><span><b>{roleView === "admin" ? "Admin Hub" : "Campus User"}</b><small>{roleView === "admin" ? "Administrator" : "Student workspace"}</small></span></div>
         </header>
         <div className="dashboard-content">
@@ -506,17 +604,17 @@ export default function App() {
             <>
               <section className="welcome-row tab-welcome">
                 <div><p className="eyebrow">CAMPUS SPACES</p><h1>Find your next venue.</h1><p>Explore lecture halls and event spaces, check availability, and send a booking request.</p></div>
-                <div className="venue-summary"><span className="online-dot" /><b>{INITIAL_RESOURCES.filter((item) => item.module === "venues" && item.available).length} spaces available</b><small>{selectedDay} · Tuition Complex &amp; C Block</small></div>
+                <div className="venue-summary"><span className="online-dot" /><b>{INITIAL_RESOURCES.filter((item) => item.module === "venues" && item.available).length} spaces available</b><small>{selectedDay} Â· Tuition Complex &amp; C Block</small></div>
               </section>
               <section className="venue-toolbar" aria-label="Filter class venues">
                 <div className="availability-controls">
-                  <label className="search-wrap"><span>⌕</span><input type="search" className="search-input" placeholder="Search venues..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} /></label>
+                  <label className="search-wrap"><span>âŒ•</span><input type="search" className="search-input" placeholder="Search venues..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} /></label>
                   <label className="day-picker">Check availability for
                     <select className="select-input" value={selectedDay} onChange={(e) => setSelectedDay(e.target.value)}>
-                      <optgroup label="Weekdays · Classes">
+                      <optgroup label="Weekdays Â· Classes">
                         {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((day) => <option key={day} value={day}>{day}</option>)}
                       </optgroup>
-                      <optgroup label="Weekends · Student activities">
+                      <optgroup label="Weekends Â· Student activities">
                         {["Saturday", "Sunday"].map((day) => <option key={day} value={day}>{day}</option>)}
                       </optgroup>
                     </select>
@@ -532,43 +630,28 @@ export default function App() {
             </>
           ) : (
             <>
+          {activeTab === "overview" && <>
           <section className="welcome-row">
             <div><p className="eyebrow">YOUR CAMPUS DASHBOARD</p><h1>Your campus, all in one place.</h1><p>Find a space, join an event, or discover what your campus community has to offer.</p></div>
-            <a href="#venues" className="btn btn-primary">＋ <span>Make a request</span></a>
+            <button type="button" className="btn btn-primary" onClick={() => navigateToTab("venues")}>Make a request</button>
           </section>
 
           <section className="stats-grid" aria-label="Campus overview">
-            <article className="stat-card"><span className="stat-icon violet">▦</span><div><small>Campus venues</small><strong>{INITIAL_RESOURCES.filter((item) => item.module === "venues").length.toString().padStart(2, "0")}</strong><span>Across 2 buildings</span></div></article>
-            <article className="stat-card"><span className="stat-icon green">⚽</span><div><small>Sports facilities</small><strong>03</strong><span>Ready to reserve</span></div></article>
-            <article className="stat-card"><span className="stat-icon amber">◷</span><div><small>Upcoming events</small><strong>02</strong><span>Happening on campus</span></div></article>
-            <article className="stat-card"><span className="stat-icon blue">✓</span><div><small>My requests</small><strong>{requests.length.toString().padStart(2, "0")}</strong><span>Bookings &amp; inquiries</span></div></article>
-          </section>
+            <article className="stat-card"><span className="stat-icon violet"><DashboardIcon name="venues" /></span><div><small>Campus venues</small><strong>{INITIAL_RESOURCES.filter((item) => item.module === "venues").length.toString().padStart(2, "0")}</strong><span>Across campus</span></div></article>
+            <article className="stat-card"><span className="stat-icon green"><DashboardIcon name="sports" /></span><div><small>Sports facilities</small><strong>{INITIAL_RESOURCES.filter((item) => item.module === "sports").length.toString().padStart(2, "0")}</strong><span>Sports and training</span></div></article>
+            <article className="stat-card"><span className="stat-icon amber"><DashboardIcon name="news" /></span><div><small>Campus events</small><strong>{INITIAL_RESOURCES.filter((item) => item.module === "news").length.toString().padStart(2, "0")}</strong><span>Notices and events</span></div></article>
+            <article className="stat-card"><span className="stat-icon blue"><DashboardIcon name="requests" /></span><div><small>My requests</small><strong>{requests.length.toString().padStart(2, "0")}</strong><span>Bookings &amp; inquiries</span></div></article>
+          </section></>}
 
-        <div className="toolbar">
-          <div className="toolbar-heading"><div><h2>Explore campus</h2><p>Browse spaces, services, and opportunities</p></div><label className="search-wrap"><span>⌕</span><input type="search" className="search-input" placeholder="Search campus..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} /></label></div>
-          <div className="filter-pills">
-            {tags.map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                className={`pill ${selectedTag === tag ? "active" : ""}`}
-                onClick={() => setSelectedTag(tag)}
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <ModuleBlock
+        {activeTab === "marketplace" && <ModuleBlock
           id="marketplace"
           title="Student Marketplace (Verified P2P)"
           subtitle="Buy and sell textbooks, electronics, and hostel essentials among verified students."
           items={byModule("marketplace")}
           onAction={openRequestModal}
-        />
+        />}
 
-        <ModuleBlock
+        {activeTab === "venues" && <ModuleBlock
           id="venues"
           title="Class Venues & Event Resources"
           subtitle="Check availability, avoid timetable clashes, and route requests to the right admin."
@@ -577,30 +660,30 @@ export default function App() {
           groupByFloor
           groupByBuilding
           alt
-        />
+        />}
 
-        <ModuleBlock
+        {activeTab === "sports" && <ModuleBlock
           id="sports"
           title="Sports & Football Facilities"
-          subtitle="Reserve football pitches, indoor courts, and athletics tracks for training or matches."
+          subtitle="Browse sports grounds, courts, and training activities."
           items={byModule("sports")}
           onAction={openRequestModal}
-        />
+        />}
 
-        <ModuleBlock
+        {activeTab === "news" && <ModuleBlock
           id="news"
           title="Campus News & Events"
           subtitle="Stay up to date with expos, sports fixtures, and official registry announcements."
           items={byModule("news")}
           onAction={openRequestModal}
           alt
-        />
+        />}
 
-        <section id="requests" className="section">
+        {activeTab === "requests" && <section id="requests" className="section">
           <div className="section-header">
             <h2>
               {roleView === "admin"
-                ? "Campus Admin Hub — Approval Queue"
+                ? "Campus Admin Hub â€” Approval Queue"
                 : "My Requests, Permits & Status Updates"}
             </h2>
             <p>
@@ -618,10 +701,10 @@ export default function App() {
                 <div key={req.id} className="request-row">
                   <div>
                     <strong>
-                      {req.id} · {req.resourceTitle}
+                      {req.id} Â· {req.resourceTitle}
                     </strong>
                     <p>
-                      Routed to: <strong>{req.adminHub}</strong> · {req.day && <>Day: {req.day} · </>}Slot: {req.timeSlot} ·
+                      Routed to: <strong>{req.adminHub}</strong> Â· {req.day && <>Day: {req.day} Â· </>}Slot: {req.timeSlot} Â·
                       By: {req.requester}
                     </p>
                     <p>Notes: {req.notes}</p>
@@ -668,12 +751,12 @@ export default function App() {
               ))
             )}
           </div>
-        </section>
+        </section>}
             </>
           )}
         </div>
         <footer className="footer">
-          <p>Campus Nexa · CONNECT. ENGAGE. EXPERIENCE.</p>
+          <p>Campus Nexa | CONNECT. ENGAGE. EXPERIENCE.</p>
         </footer>
       </main>
 
@@ -696,10 +779,10 @@ export default function App() {
               <label className="form-field">
                 Preferred Day
                 <select className="select-input" value={selectedDay} onChange={(e) => setSelectedDay(e.target.value)}>
-                  <optgroup label="Weekdays · Classes">
+                  <optgroup label="Weekdays Â· Classes">
                     {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((day) => <option key={day} value={day}>{day}</option>)}
                   </optgroup>
-                  <optgroup label="Weekends · Student activities">
+                  <optgroup label="Weekends Â· Student activities">
                     {["Saturday", "Sunday"].map((day) => <option key={day} value={day}>{day}</option>)}
                   </optgroup>
                 </select>
@@ -711,7 +794,7 @@ export default function App() {
               <input
                 type="text"
                 className="text-input"
-                placeholder="e.g., Austine Ouma · IN13/00152/23"
+                placeholder="e.g., Austine Ouma Â· IN13/00152/23"
                 value={requesterName}
                 onChange={(e) => setRequesterName(e.target.value)}
               />
@@ -762,6 +845,23 @@ export default function App() {
       )}
 
     </div>
+  );
+}
+
+function DashboardIcon({ name }) {
+  const iconPaths = {
+    home: <><path d="m3 10 9-7 9 7" /><path d="M5 9v12h14V9M9 21v-7h6v7" /></>,
+    venues: <><rect x="3" y="3" width="8" height="8" rx="1" /><rect x="13" y="3" width="8" height="8" rx="1" /><rect x="3" y="13" width="8" height="8" rx="1" /><rect x="13" y="13" width="8" height="8" rx="1" /></>,
+    sports: <><circle cx="12" cy="12" r="9" /><path d="m12 3 2.5 5.5L21 11m-2 8-5-1-2 3m-8-6 4-4-1-5" /></>,
+    marketplace: <><path d="M4 8h16l-1 13H5L4 8Z" /><path d="M9 8a3 3 0 0 1 6 0" /></>,
+    news: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></>,
+    requests: <><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16 9" /></>,
+  };
+
+  return (
+    <svg className="dashboard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {iconPaths[name]}
+    </svg>
   );
 }
 
