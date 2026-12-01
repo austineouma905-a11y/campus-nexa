@@ -89,7 +89,7 @@ const INITIAL_RESOURCES = [
     blockedSlot: "",
     recurringBlocks: {
       Saturday: { allDay: true, label: "Reserved for SDA" },
-      Sunday: { slots: [0, 1, 2], label: "Catholic Mass, approximately 8:00 AMâ€“2:00 PM" },
+      Sunday: { slots: [0, 1, 2], label: "Catholic Mass, approximately 8:00 AM - 2:00 PM" },
     },
     actionLabel: "Request Booking",
   },
@@ -110,7 +110,7 @@ const INITIAL_RESOURCES = [
     available: true,
     blockedSlot: "",
     recurringBlocks: {
-      Sunday: { slots: [0, 1, 2], label: "Reserved for CU, approximately 8:00 AMâ€“2:00 PM" },
+      Sunday: { slots: [0, 1, 2], label: "Reserved for CU, approximately 8:00 AM - 2:00 PM" },
     },
     actionLabel: "Request Booking",
   })),
@@ -169,7 +169,7 @@ const INITIAL_RESOURCES = [
     description: "Projector, PA system, and seating for lectures, seminars, and clubs.",
     meta: "Capacity: 120",
     available: true,
-    blockedSlot: "10:00 AM â€“ 12:00 PM (Timetable Class)",
+    blockedSlot: "10:00 AM - 12:00 PM (Timetable Class)",
     actionLabel: "Book Venue",
   },
   {
@@ -181,7 +181,7 @@ const INITIAL_RESOURCES = [
     description: "Whiteboards, power outlets, and Wi-Fi for project demos and workshops.",
     meta: "Capacity: 45",
     available: true,
-    blockedSlot: "02:00 PM â€“ 04:00 PM (Reserved)",
+    blockedSlot: "02:00 PM - 04:00 PM (Reserved)",
     actionLabel: "Book Venue",
   },
   {
@@ -205,9 +205,9 @@ const INITIAL_RESOURCES = [
     tag: "Football Venue",
     adminHub: "Sports Coordinator",
     description: "The main football ground in front of the Pavilion.",
-    meta: "06:00 AM â€“ 07:00 PM",
+    meta: "06:00 AM - 07:00 PM",
     available: true,
-    blockedSlot: "04:00 PM â€“ 06:00 PM (Varsity Training)",
+    blockedSlot: "04:00 PM - 06:00 PM (Varsity Training)",
     actionLabel: "Reserve Slot",
   },
   {
@@ -217,9 +217,9 @@ const INITIAL_RESOURCES = [
     tag: "Volleyball Venue",
     adminHub: "Sports Coordinator",
     description: "Two volleyball grounds with two nets, beside the main football pitch in front of the Pavilion.",
-    meta: "08:00 AM â€“ 08:30 PM",
+    meta: "08:00 AM - 08:30 PM",
     available: true,
-    blockedSlot: "01:00 PM â€“ 02:30 PM (Club Practice)",
+    blockedSlot: "01:00 PM - 02:30 PM (Club Practice)",
     actionLabel: "Reserve Slot",
   },
   {
@@ -253,9 +253,9 @@ const INITIAL_RESOURCES = [
     tag: "Fitness",
     adminHub: "Sports Coordinator",
     description: "The running track is in front of the Pavilion, after the basketball court and before the main field.",
-    meta: "06:00 AM â€“ 07:30 PM",
+    meta: "06:00 AM - 07:30 PM",
     available: true,
-    blockedSlot: "07:00 AM â€“ 08:00 AM (Athletics Squad)",
+    blockedSlot: "07:00 AM - 08:00 AM (Athletics Squad)",
     actionLabel: "Reserve Slot",
   },
   {
@@ -277,48 +277,10 @@ const INITIAL_RESOURCES = [
     tag: "Martial Arts",
     adminHub: "Sports Coordinator",
     description: "Karate training held in LH 38 at the School of Agriculture.",
-    meta: "Usually 5:00 PMâ€“7:00 PM",
+    meta: "Usually 5:00 PM - 7:00 PM",
     available: true,
     blockedSlot: "",
     actionLabel: "Request Training Details",
-  },
-
-  // Student Marketplace (Verified P2P)
-  {
-    id: "mkt-1",
-    module: "marketplace",
-    title: "Scientific Calculator FX-991EX",
-    tag: "Electronics",
-    adminHub: "Marketplace Moderator",
-    description: "Tested for exams and engineering labs; includes slide cover.",
-    meta: "KES 1,800 Â· Verified Student",
-    available: true,
-    blockedSlot: "",
-    actionLabel: "Request Item",
-  },
-  {
-    id: "mkt-2",
-    module: "marketplace",
-    title: "4-Way Surge Extension & Desk Lamp",
-    tag: "Household / Hostel",
-    adminHub: "Marketplace Moderator",
-    description: "Ideal for hostel study desks; clean and ready for campus pickup.",
-    meta: "KES 1,200 Â· Verified Student",
-    available: true,
-    blockedSlot: "",
-    actionLabel: "Request Item",
-  },
-  {
-    id: "mkt-3",
-    module: "marketplace",
-    title: "Data Structures & Algorithms Notes",
-    tag: "Books & Notes",
-    adminHub: "Marketplace Moderator",
-    description: "Bound revision notes, complexity tables, and practice problems.",
-    meta: "KES 450 Â· Verified Student",
-    available: true,
-    blockedSlot: "",
-    actionLabel: "Request Item",
   },
 
   // News & Events
@@ -403,7 +365,7 @@ const INITIAL_REQUESTS = [
     adminHub: "Hall / Class Admin",
     requester: "Student Club Lead (Reg: IN13/00152/23)",
     day: "Monday",
-    timeSlot: "02:00 PM â€“ 04:00 PM",
+    timeSlot: "02:00 PM - 04:00 PM",
     notes: "Projector + mic check for coding workshop",
     status: "Pending",
     permitCode: null,
@@ -411,12 +373,12 @@ const INITIAL_REQUESTS = [
 ];
 
 const VENUE_TIME_SLOTS = [
-  "09:00 AM â€“ 11:00 AM",
-  "11:00 AM â€“ 01:00 PM",
-  "01:00 PM â€“ 03:00 PM",
-  "03:00 PM â€“ 05:00 PM",
-  "05:00 PM â€“ 07:00 PM",
-  "07:00 PM â€“ 10:00 PM Â· Flexible duration",
+  "09:00 AM - 11:00 AM",
+  "11:00 AM - 01:00 PM",
+  "01:00 PM - 03:00 PM",
+  "03:00 PM - 05:00 PM",
+  "05:00 PM - 07:00 PM",
+  "07:00 PM - 10:00 PM (Flexible duration)",
 ];
 
 function getRecurringBlock(item, day) {
@@ -424,17 +386,17 @@ function getRecurringBlock(item, day) {
 }
 
 const SPORTS_TIME_SLOTS = [
-  "08:00 AM â€“ 10:00 AM",
-  "10:00 AM â€“ 12:00 PM",
-  "02:00 PM â€“ 04:00 PM",
-  "04:00 PM â€“ 06:00 PM",
+  "08:00 AM - 10:00 AM",
+  "10:00 AM - 12:00 PM",
+  "02:00 PM - 04:00 PM",
+  "04:00 PM - 06:00 PM",
 ];
 
 export default function App() {
   const [roleView, setRoleView] = useState("user"); // "user" | "admin"
   const [activeTab, setActiveTab] = useState(() => {
     try {
-      const savedTab = window.localStorage.getItem("campus-nexa-active-tab");
+      const savedTab = window.sessionStorage.getItem("campus-nexa-active-tab");
       return ["overview", "venues", "sports", "marketplace", "news", "requests"].includes(savedTab) ? savedTab : "overview";
     } catch {
       return "overview";
@@ -455,9 +417,9 @@ export default function App() {
   function navigateToTab(tab) {
     setActiveTab(tab);
     try {
-      window.localStorage.setItem("campus-nexa-active-tab", tab);
+      window.sessionStorage.setItem("campus-nexa-active-tab", tab);
     } catch {
-      // Keep tab navigation working when browser storage is unavailable.
+      // Keep navigation working when browser storage is unavailable.
     }
     setSelectedTag("All");
     setSearchQuery("");
@@ -643,13 +605,7 @@ export default function App() {
             <article className="stat-card"><span className="stat-icon blue"><DashboardIcon name="requests" /></span><div><small>My requests</small><strong>{requests.length.toString().padStart(2, "0")}</strong><span>Bookings &amp; inquiries</span></div></article>
           </section></>}
 
-        {activeTab === "marketplace" && <ModuleBlock
-          id="marketplace"
-          title="Student Marketplace (Verified P2P)"
-          subtitle="Buy and sell textbooks, electronics, and hostel essentials among verified students."
-          items={byModule("marketplace")}
-          onAction={openRequestModal}
-        />}
+        {activeTab === "marketplace" && <MarketplaceSection />}
 
         {activeTab === "venues" && <ModuleBlock
           id="venues"
@@ -827,7 +783,7 @@ export default function App() {
               />
             </label>
 
-            <div className="request-actions" style={{ justifyContent: "flex-end" }}>
+            <div className="request-actions" style={{ justifyContent: "space-between", width: "100%" }}>
               <button
                 type="button"
                 className="btn"
@@ -837,7 +793,7 @@ export default function App() {
                 Cancel
               </button>
               <button type="submit" className="btn btn-primary">
-                Check &amp; Submit Request
+                Request
               </button>
             </div>
           </form>
@@ -845,6 +801,214 @@ export default function App() {
       )}
 
     </div>
+  );
+}
+
+const MARKETPLACE_STORAGE_KEY = "campus-nexa-marketplace-listings";
+
+function loadMarketplaceListings() {
+  try {
+    const savedListings = JSON.parse(window.localStorage.getItem(MARKETPLACE_STORAGE_KEY) || "[]");
+    return Array.isArray(savedListings) ? savedListings.map((listing) => ({
+      ...listing,
+      status: listing.status ?? "available",
+      contactVia: listing.contactVia ?? listing.contactMethod ?? (listing.instagramHandle ? "instagram" : listing.whatsappNumber ? "whatsapp" : "phone"),
+      instagramHandle: listing.instagramHandle ?? (listing.contactMethod === "instagram" ? listing.contact : ""),
+      whatsappNumber: listing.whatsappNumber ?? (listing.contactMethod === "whatsapp" ? listing.contact : ""),
+      phoneNumber: listing.phoneNumber ?? (listing.contactMethod === "phone" ? listing.contact : ""),
+      instagramPhone: listing.instagramPhone ?? (listing.contactMethod === "instagram" ? listing.phoneNumber ?? "" : ""),
+    })) : [];
+  } catch {
+    return [];
+  }
+}
+
+function marketplaceContactHref(method, contact) {
+  if (method === "whatsapp") return `https://wa.me/${contact.replace(/\D/g, "")}`;
+  if (method === "instagram") {
+    const handle = contact.trim()
+      .replace(/^https?:\/\/(www\.)?instagram\.com\//i, "")
+      .replace(/^@/, "")
+      .replace(/\/.*$/, "");
+    return `https://ig.me/m/${encodeURIComponent(handle)}`;
+  }
+  return `tel:${contact.replace(/[^+\d]/g, "")}`;
+}
+
+function MarketplaceSection() {
+  const [listings, setListings] = useState(loadMarketplaceListings);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingListing, setEditingListing] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [contactVia, setContactVia] = useState("whatsapp");
+
+  function closeListingForm() {
+    setIsFormOpen(false);
+    setEditingListing(null);
+    setContactVia("whatsapp");
+    setErrorMessage("");
+  }
+
+  function openNewListingForm() {
+    setEditingListing(null);
+    setContactVia("whatsapp");
+    setErrorMessage("");
+    setIsFormOpen(true);
+  }
+
+  function openEditListingForm(listing) {
+    setEditingListing(listing);
+    setContactVia(listing.contactVia ?? "whatsapp");
+    setErrorMessage("");
+    setIsFormOpen(true);
+  }
+
+  function markListingSold(listingId) {
+    const updatedListings = listings.map((listing) =>
+      listing.id === listingId ? { ...listing, status: "sold" } : listing
+    );
+    setListings(updatedListings);
+    try {
+      window.localStorage.setItem(MARKETPLACE_STORAGE_KEY, JSON.stringify(updatedListings));
+    } catch {
+      setErrorMessage("The item was marked sold, but this browser could not save the update.");
+    }
+  }
+
+  function handleAddListing(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const title = String(form.get("title") || "").trim();
+    const price = Number(form.get("price"));
+    const method = String(form.get("contactVia") || "whatsapp");
+    const instagramHandle = String(form.get("instagramHandle") || "").trim();
+    const whatsappNumber = String(form.get("whatsappNumber") || "").trim();
+    const phoneNumber = String(form.get("phoneNumber") || "").trim();
+    const instagramPhone = String(form.get("instagramPhone") || "").trim();
+
+    if (!title || !Number.isFinite(price) || price < 0) {
+      setErrorMessage("Enter an item name and a valid price.");
+      return;
+    }
+    if (method === "instagram" && (!instagramHandle || !instagramPhone)) {
+      setErrorMessage("Enter the Instagram handle and the additional phone contact.");
+      return;
+    }
+    if (method === "whatsapp" && !whatsappNumber) {
+      setErrorMessage("Enter the WhatsApp number.");
+      return;
+    }
+    if (method === "phone" && !phoneNumber) {
+      setErrorMessage("Enter the phone number for calls.");
+      return;
+    }
+    if (method === "whatsapp" && !whatsappNumber.replace(/\D/g, "")) {
+      setErrorMessage("Enter a valid WhatsApp number with its country code, for example 254712345678.");
+      return;
+    }
+    if ((method === "phone" && !phoneNumber.replace(/\D/g, "")) || (method === "instagram" && !instagramPhone.replace(/\D/g, ""))) {
+      setErrorMessage("Enter a valid phone number for calls.");
+      return;
+    }
+
+    const listing = {
+      id: editingListing?.id ?? `market-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      status: "available",
+      contactVia: method,
+      title,
+      price,
+      priceType: String(form.get("priceType") || "fixed"),
+      sellerName: String(form.get("sellerName") || "").trim(),
+      category: String(form.get("category") || "").trim(),
+      description: String(form.get("description") || "").trim(),
+      instagramHandle,
+      whatsappNumber,
+      phoneNumber,
+      instagramPhone,
+    };
+    const updatedListings = editingListing
+      ? listings.map((existingListing) => existingListing.id === listing.id ? listing : existingListing)
+      : [listing, ...listings];
+    setListings(updatedListings);
+    setErrorMessage("");
+    setIsFormOpen(false);
+    setEditingListing(null);
+    event.currentTarget.reset();
+    try {
+      window.localStorage.setItem(MARKETPLACE_STORAGE_KEY, JSON.stringify(updatedListings));
+    } catch {
+      setErrorMessage("The listing was added, but this browser could not save it for future visits.");
+    }
+  }
+
+  const availableListings = listings.filter((listing) => listing.status !== "sold");
+  const soldListingCount = listings.length - availableListings.length;
+
+  return (
+    <section className="section marketplace-section" aria-labelledby="marketplace-title">
+      <div className="section-header marketplace-heading">
+        <div>
+          <h2 id="marketplace-title">Student Marketplace</h2>
+          <p>Post an item for sale and let other students contact you directly. {availableListings.length} available{soldListingCount > 0 ? ` · ${soldListingCount} sold` : ""}.</p>
+        </div>
+        <button type="button" className={`btn marketplace-toggle-btn ${isFormOpen ? "marketplace-cancel-btn" : "btn-primary"}`} aria-expanded={isFormOpen} aria-controls="marketplace-add-form" onClick={isFormOpen ? closeListingForm : openNewListingForm}>
+          {isFormOpen ? "Cancel" : "Add an item"}
+        </button>
+      </div>
+
+      {isFormOpen && (
+        <form key={editingListing?.id ?? "new-listing"} id="marketplace-add-form" className="marketplace-form" onSubmit={handleAddListing}>
+          <h3>{editingListing ? "Edit marketplace item" : "Add a marketplace item"}</h3>
+          {errorMessage && <p className="alert-error" role="alert">{errorMessage}</p>}
+          <div className="marketplace-form-grid">
+            <label className="form-field">Item name<input className="text-input" name="title" required defaultValue={editingListing?.title ?? ""} placeholder="e.g. Scientific calculator" /></label>
+            <label className="form-field">Price (KES)<input className="text-input" name="price" type="number" min="0" step="0.01" required defaultValue={editingListing?.price ?? ""} placeholder="e.g. 1800" /></label>
+            <label className="form-field">Price type<select className="select-input" name="priceType" defaultValue={editingListing?.priceType ?? "fixed"}><option value="fixed">Fixed</option><option value="negotiable">Negotiable</option></select></label>
+            <label className="form-field">Category (optional)<input className="text-input" name="category" defaultValue={editingListing?.category ?? ""} placeholder="e.g. Electronics" /></label>
+            <label className="form-field">Your name or campus username (optional)<input className="text-input" name="sellerName" defaultValue={editingListing?.sellerName ?? ""} placeholder="e.g. Amina" /></label>
+            <label className="form-field">Contact via<select className="select-input" name="contactVia" value={contactVia} onChange={(event) => setContactVia(event.target.value)}><option value="instagram">Instagram</option><option value="whatsapp">WhatsApp</option><option value="phone">Phone call</option></select></label>
+            {contactVia === "instagram" && <>
+              <label className="form-field">Instagram username or profile URL<input className="text-input" name="instagramHandle" required defaultValue={editingListing?.instagramHandle ?? ""} placeholder="e.g. @studentname" /></label>
+              <label className="form-field">Additional phone contact (required)<input className="text-input" name="instagramPhone" inputMode="tel" required defaultValue={editingListing?.instagramPhone ?? editingListing?.phoneNumber ?? ""} placeholder="e.g. +254 712 345 678" /></label>
+            </>}
+            {contactVia === "whatsapp" && <label className="form-field">WhatsApp number (include country code)<input className="text-input" name="whatsappNumber" inputMode="tel" required defaultValue={editingListing?.whatsappNumber ?? ""} placeholder="e.g. 254712345678" /></label>}
+            {contactVia === "phone" && <label className="form-field">Phone number for calls<input className="text-input" name="phoneNumber" inputMode="tel" required defaultValue={editingListing?.phoneNumber ?? ""} placeholder="e.g. +254 712 345 678" /></label>}
+            <label className="form-field marketplace-description-field">Description (optional)<textarea className="text-input marketplace-description" name="description" rows="3" defaultValue={editingListing?.description ?? ""} placeholder="Condition, pickup details, or other useful information" /></label>
+          </div>
+          <div className="marketplace-form-actions"><button type="button" className="btn marketplace-cancel-btn" onClick={closeListingForm}>Cancel</button><button type="submit" className="btn btn-primary">{editingListing ? "Save changes" : "Post item"}</button></div>
+        </form>
+      )}
+
+      {errorMessage && !isFormOpen && <p className="alert-error" role="alert">{errorMessage}</p>}
+
+      {availableListings.length === 0 ? (
+        <div className="marketplace-empty"><h3>{soldListingCount > 0 ? "No items available" : "No items listed yet"}</h3><p>{soldListingCount > 0 ? "Items marked sold are hidden from the active list." : "Be the first to post something for sale."}</p></div>
+      ) : (
+        <div className="grid marketplace-grid">
+          {availableListings.map((item) => (
+            <article className="card marketplace-card" key={item.id}>
+              <div>
+                <div className="card-top"><span className="card-tag">{item.category || "For sale"}</span><span className="status-badge status-available">{item.priceType === "negotiable" ? "Negotiable" : "Fixed price"}</span></div>
+                <h3>{item.title}</h3>
+                <p className="marketplace-price">KES {Number(item.price).toLocaleString("en-KE")}</p>
+                {item.description && <p>{item.description}</p>}
+                {item.sellerName && <p className="marketplace-seller">Seller: {item.sellerName}</p>}
+              </div>
+              <div className="marketplace-card-actions">
+                {item.contactVia === "instagram" && <>
+                  <a className="card-btn marketplace-contact-button" href={marketplaceContactHref("instagram", item.instagramHandle)} target="_blank" rel="noreferrer">Message on Instagram</a>
+                  {(item.instagramPhone || item.phoneNumber) && <a className="marketplace-secondary-contact" href={marketplaceContactHref("phone", item.instagramPhone || item.phoneNumber)}>Additional contact: call seller</a>}
+                </>}
+                {item.contactVia === "whatsapp" && <a className="card-btn marketplace-contact-button" href={marketplaceContactHref("whatsapp", item.whatsappNumber)} target="_blank" rel="noreferrer">Message on WhatsApp</a>}
+                {item.contactVia === "phone" && <a className="card-btn marketplace-contact-button" href={marketplaceContactHref("phone", item.phoneNumber)}>Call seller</a>}
+                <button type="button" className="marketplace-edit-button" onClick={() => openEditListingForm(item)}>Edit listing</button>
+                <button type="button" className="marketplace-sold-button" onClick={() => markListingSold(item.id)}>Mark sold</button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 
