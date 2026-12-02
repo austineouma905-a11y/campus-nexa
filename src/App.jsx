@@ -965,7 +965,7 @@ function MarketplaceSection() {
             <label className="form-field">Price (KES)<input className="text-input" name="price" type="number" min="0" step="0.01" required defaultValue={editingListing?.price ?? ""} placeholder="e.g. 1800" /></label>
             <label className="form-field">Price type<select className="select-input" name="priceType" defaultValue={editingListing?.priceType ?? "fixed"}><option value="fixed">Fixed</option><option value="negotiable">Negotiable</option></select></label>
             <label className="form-field">Category (optional)<input className="text-input" name="category" defaultValue={editingListing?.category ?? ""} placeholder="e.g. Electronics" /></label>
-            <label className="form-field">Your name or campus username (optional)<input className="text-input" name="sellerName" defaultValue={editingListing?.sellerName ?? ""} placeholder="e.g. Amina" /></label>
+            <label className="form-field">Your name or campus username (optional)<input className="text-input" name="sellerName" defaultValue={editingListing?.sellerName ?? ""} placeholder="e.g. OSTO254" /></label>
             <label className="form-field">Contact via<select className="select-input" name="contactVia" value={contactVia} onChange={(event) => setContactVia(event.target.value)}><option value="instagram">Instagram</option><option value="whatsapp">WhatsApp</option><option value="phone">Phone call</option></select></label>
             {contactVia === "instagram" && <>
               <label className="form-field">Instagram username or profile URL<input className="text-input" name="instagramHandle" required defaultValue={editingListing?.instagramHandle ?? ""} placeholder="e.g. @studentname" /></label>
