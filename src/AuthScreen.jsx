@@ -1,0 +1,99 @@
+import { useState } from 'react';
+import './AuthScreen.css';
+
+export default function AuthScreen({ supabase, configurationMissing }) {
+  const [mode, setMode] = useState('login');
+  const [fullName, setFullName] = useState('');
+  const [studentId, setStudentId] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setMessage('');
+    setError('');
+    setBusy(true);
+
+    try {
+      if (mode === 'signup') {
+        const { data, error: signUpError } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { data: { full_name: fullName.trim(), student_id: studentId.trim() } },
+        });
+        if (signUpError) throw signUpError;
+        if (!data.session) {
+          setMessage('Account created. Check your email to confirm it, then sign in.');
+        } else {
+          setMessage('Account created. Your student profile is ready.');
+        }
+      } else {
+        const { error: signInError } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+        if (signInError) throw signInError;
+      }
+    } catch (submitError) {
+      setError(submitError.message || 'Could not complete that request.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (configurationMissing) {
+    return (
+      <main className="auth-page">
+        <section className="auth-card">
+          <div className="auth-brand"><span className="brand-badge">CN</span><span>Campus <b>Nexa</b></span></div>
+          <h1>Connect Campus Nexa to Supabase</h1>
+          <p>Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> to the project’s local <code>.env</code> file, then restart Vite.</p>
+        </section>
+      </main>
+    );
+  }
+
+  return (
+    <main className="auth-page">
+      <section className="auth-card">
+        <div className="auth-brand"><span className="brand-badge">CN</span><span>Campus <b>Nexa</b></span></div>
+        <p className="auth-eyebrow">STUDENT CAMPUS PORTAL</p>
+        <h1>{mode === 'signup' ? 'Create your student account' : 'Welcome back'}</h1>
+        <p className="auth-intro">{mode === 'signup' ? 'Register with your campus details to get started.' : 'Sign in to manage your campus requests.'}</p>
+
+        {message && <p className="auth-message" role="status">{message}</p>}
+        {error && <p className="auth-error" role="alert">{error}</p>}
+
+        <form className="auth-form" onSubmit={handleSubmit}>
+          {mode === 'signup' && <>
+            <label className="form-field">Full name
+              <input className="text-input" autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} required />
+            </label>
+            <label className="form-field">Student registration number
+              <input className="text-input" autoComplete="username" value={studentId} onChange={(event) => setStudentId(event.target.value)} required />
+            </label>
+          </>}
+          <label className="form-field">Email address
+            <input className="text-input" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+          </label>
+          <label className="form-field">Password
+            <input className="text-input" type="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required />
+          </label>
+          <button className="btn btn-primary auth-submit" type="submit" disabled={busy}>
+            {busy ? 'Please wait…' : mode === 'signup' ? 'Create account' : 'Sign in'}
+          </button>
+        </form>
+
+        <p className="auth-switch">
+          {mode === 'signup' ? 'Already have an account?' : 'New to Campus Nexa?'}{' '}
+          <button type="button" onClick={() => { setMode(mode === 'signup' ? 'login' : 'signup'); setMessage(''); setError(''); }}>
+            {mode === 'signup' ? 'Sign in' : 'Create an account'}
+          </button>
+        </p>
+      </section>
+    </main>
+  );
+}

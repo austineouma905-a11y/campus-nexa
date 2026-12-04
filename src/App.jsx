@@ -1,6 +1,8 @@
 ﻿import { useEffect, useMemo, useState } from "react";
 import "./App.css";
+import "./ProfileModal.css";
 import officialVenueRooms from "./officialVenueRooms.json";
+import { supabase } from "./lib/supabase.js";
 
 const BASE_RESOURCES = [
   // Venues (Class / Lecture / Seminar / Event)
@@ -14,7 +16,7 @@ const BASE_RESOURCES = [
       tag: hall > 3 ? "Mini Lecture Hall" : "Class Venue",
       adminHub: "Hall / Class Admin",
       description: `${hall > 3 ? "Mini lecture hall" : "Lecture hall"} ${hall} on the ${["", "first", "second", "third", "fourth", "fifth"][floor]} floor of the Tuition Complex.`,
-      meta: `Tuition Complex Â· ${["", "1st", "2nd", "3rd", "4th", "5th"][floor]} Floor`,
+      meta: `Tuition Complex · ${["", "1st", "2nd", "3rd", "4th", "5th"][floor]} Floor`,
       available: true,
       blockedSlot: "",
       actionLabel: "Request Booking",
@@ -29,7 +31,7 @@ const BASE_RESOURCES = [
     tag: "Laboratory",
     adminHub: "Lab / Class Admin",
     description: `${lab} on the ground floor of the Tuition Complex.`,
-    meta: "Tuition Complex Â· Ground Floor",
+    meta: "Tuition Complex · Ground Floor",
     available: true,
     blockedSlot: "",
     actionLabel: "Request Lab Access",
@@ -107,7 +109,7 @@ const BASE_RESOURCES = [
     tag: "Class Venue",
     adminHub: "Hall / Class Admin",
     description: `${title} is on the ${floor.toLowerCase()} of the Pavilion.`,
-    meta: `Pavilion Â· ${floor}`,
+    meta: `Pavilion · ${floor}`,
     available: true,
     blockedSlot: "",
     recurringBlocks: {
@@ -124,7 +126,7 @@ const BASE_RESOURCES = [
     tag: "Class Venue",
     adminHub: "Hall / Class Admin",
     description: "A simple roofed hall near the School Hospital (Annex).",
-    meta: "Simple roofed hall Â· Near School Hospital (Annex)",
+    meta: "Simple roofed hall · Near School Hospital (Annex)",
     available: true,
     blockedSlot: "",
     actionLabel: "Request Booking",
@@ -138,7 +140,7 @@ const BASE_RESOURCES = [
     tag: "Event Resource",
     adminHub: "Student Affairs / Estates Admin",
     description: "The New Amphitheater in C Block spans the ground and first floors.",
-    meta: "C Block Â· Ground to First Floor",
+    meta: "C Block · Ground to First Floor",
     available: true,
     blockedSlot: "",
     actionLabel: "Request Venue",
@@ -156,7 +158,7 @@ const BASE_RESOURCES = [
     tag: "Class Venue",
     adminHub: "Hall / Class Admin",
     description: `${room.title} is a venue on the ${room.floor.toLowerCase()} of C Block.`,
-    meta: `C Block Â· ${room.floor}`,
+    meta: `C Block · ${room.floor}`,
     available: true,
     blockedSlot: "",
     actionLabel: "Request Booking",
@@ -292,7 +294,7 @@ const BASE_RESOURCES = [
     tag: "Campus Event",
     adminHub: "Student Affairs / Estates Admin",
     description: "Demo software systems, IoT builds, and student startup ideas.",
-    meta: "Friday Â· 09:00 AM",
+    meta: "Friday · 09:00 AM",
     available: true,
     blockedSlot: "",
     actionLabel: "RSVP / Register",
@@ -328,7 +330,7 @@ const BASE_RESOURCES = [
     tag: "Academic Calendar",
     adminHub: "Academic Registry",
     description: "The first semester usually begins in late August or early September, the second semester usually begins in January, and graduation is usually held in mid-to-late December. During graduation, first-year admission week, and the full following week for Freshers Orientation, PV facilities and sports grounds around the Pavilion and main field are reserved, with no other activities in those areas. Sports venues away from the Pavilion and main field area, such as the Hockey Ground, are excluded from these reservations. Cultural Week usually takes place during the first month of the second semester; it occupies the Pavilion and Basketball Court while the main field remains available.",
-    meta: "Usual schedule Â· Confirm exact dates with the Academic Registry",
+    meta: "Usual schedule · Confirm exact dates with the Academic Registry",
     available: true,
     blockedSlot: "",
     actionLabel: "Log Inquiry",
@@ -340,7 +342,7 @@ const BASE_RESOURCES = [
     tag: "Campus Event",
     adminHub: "Student Affairs / Estates Admin",
     description: "An evening event on the final day of Freshers Orientation, using the same Pavilion and nearby sports grounds as Orientation.",
-    meta: "Final day of Freshers Orientation Â· Evening",
+    meta: "Final day of Freshers Orientation · Evening",
     available: true,
     blockedSlot: "",
     actionLabel: "RSVP / Register",
@@ -454,19 +456,7 @@ const INITIAL_RESOURCES = [
   ...OFFICIAL_ROOM_RESOURCES,
 ];
 
-const INITIAL_REQUESTS = [
-  {
-    id: "REQ-101",
-    resourceTitle: "TC 11",
-    adminHub: "Hall / Class Admin",
-    requester: "Student Club Lead (Reg: IN13/00152/23)",
-    day: "Monday",
-    timeSlot: "02:00 PM - 04:00 PM",
-    notes: "Projector + mic check for coding workshop",
-    status: "Pending",
-    permitCode: null,
-  },
-];
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api";
 
 const VENUE_TIME_SLOTS = [
   "09:00 AM - 11:00 AM",
@@ -516,8 +506,16 @@ const SPORTS_TIME_SLOTS = [
   "04:00 PM - 06:00 PM",
 ];
 
-export default function App() {
-  const [roleView, setRoleView] = useState("user"); // "user" | "admin" | "classRep"
+function getNameInitials(name = "") {
+  const initials = name.trim().split(/\s+/).filter(Boolean).slice(0, 2)
+    .map((part) => part[0].toUpperCase()).join("");
+  return initials || "S";
+}
+
+export default function App({ session, onSignOut }) {
+  // Until the super-admin assignment flow is added, signed-in accounts use
+  // the student view. The old client-side role switch is intentionally gone.
+  const roleView = "user";
   const [activeTab, setActiveTab] = useState(() => {
     try {
       const savedTab = window.sessionStorage.getItem("campus-nexa-active-tab");
@@ -528,7 +526,20 @@ export default function App() {
   });
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTag, setSelectedTag] = useState("All");
-  const [requests, setRequests] = useState(INITIAL_REQUESTS);
+  const [requests, setRequests] = useState([]);
+  const [requestsLoadError, setRequestsLoadError] = useState("");
+  const [profileData, setProfileData] = useState(null);
+  const [profileRoles, setProfileRoles] = useState([]);
+  const [profileLoadError, setProfileLoadError] = useState("");
+  const [profilePhotoUrl, setProfilePhotoUrl] = useState("");
+  const [profilePhotoPreview, setProfilePhotoPreview] = useState("");
+  const [profilePhotoFile, setProfilePhotoFile] = useState(null);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [customizingProfile, setCustomizingProfile] = useState(false);
+  const [profileNameDraft, setProfileNameDraft] = useState("");
+  const [profileError, setProfileError] = useState("");
+  const [profileNotice, setProfileNotice] = useState("");
+  const [profileSaving, setProfileSaving] = useState(false);
   const [selectedVenueSlot, setSelectedVenueSlot] = useState(VENUE_TIME_SLOTS[0]);
   const [venueStatuses, setVenueStatuses] = useState(() => {
     try {
@@ -540,11 +551,78 @@ export default function App() {
 
   // Booking / Request Modal State
   const [activeResource, setActiveResource] = useState(null);
-  const [requesterName, setRequesterName] = useState("");
   const [selectedDay, setSelectedDay] = useState("Monday");
   const [timeSlot, setTimeSlot] = useState(VENUE_TIME_SLOTS[0]);
   const [notes, setNotes] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_BASE_URL}/booking-requests`, {
+      headers: { Authorization: `Bearer ${session.access_token}` },
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Could not load saved booking requests.");
+        return response.json();
+      })
+      .then((savedRequests) => {
+        if (!cancelled) {
+          setRequests(savedRequests);
+          setRequestsLoadError("");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setRequestsLoadError("Could not load requests. Check that the backend is running.");
+      });
+    return () => { cancelled = true; };
+  }, [session.access_token]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_BASE_URL}/me`, {
+      headers: { Authorization: `Bearer ${session.access_token}` },
+    })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not load your profile.");
+        return result;
+      })
+      .then(({ profile, roles }) => {
+        if (cancelled) return;
+        setProfileData(profile);
+        setProfileRoles(roles);
+        setProfileNameDraft(profile.fullName || "");
+        setProfileLoadError("");
+      })
+      .catch((error) => {
+        if (!cancelled) setProfileLoadError(error.message || "Could not load your profile.");
+      });
+    return () => { cancelled = true; };
+  }, [session.access_token]);
+
+  useEffect(() => {
+    if (!profileData?.avatarPath || !supabase) {
+      setProfilePhotoUrl("");
+      return undefined;
+    }
+    let cancelled = false;
+    supabase.storage.from("profile-photos")
+      .createSignedUrl(profileData.avatarPath, 60 * 60)
+      .then(({ data, error }) => {
+        if (!cancelled) setProfilePhotoUrl(error ? "" : data.signedUrl);
+      });
+    return () => { cancelled = true; };
+  }, [profileData?.avatarPath]);
+
+  useEffect(() => {
+    if (!profilePhotoFile) {
+      setProfilePhotoPreview("");
+      return undefined;
+    }
+    const previewUrl = URL.createObjectURL(profilePhotoFile);
+    setProfilePhotoPreview(previewUrl);
+    return () => URL.revokeObjectURL(previewUrl);
+  }, [profilePhotoFile]);
 
   useEffect(() => {
     function syncVenueStatuses(event) {
@@ -582,6 +660,78 @@ export default function App() {
     window.scrollTo(0, 0);
   }
 
+  function openProfile() {
+    setProfileOpen(true);
+    setCustomizingProfile(false);
+    setProfileError("");
+    setProfileNotice("");
+    setProfileNameDraft(profileData?.fullName || session.user.user_metadata?.full_name || "");
+  }
+
+  function handleProfilePhotoChange(event) {
+    const file = event.target.files?.[0] || null;
+    setProfileError("");
+    if (!file) {
+      setProfilePhotoFile(null);
+      return;
+    }
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setProfileError("Choose a JPG, PNG, or WebP image.");
+      event.target.value = "";
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setProfileError("The photo must be 5 MB or smaller.");
+      event.target.value = "";
+      return;
+    }
+    setProfilePhotoFile(file);
+  }
+
+  async function saveProfile(event) {
+    event.preventDefault();
+    setProfileError("");
+    setProfileNotice("");
+    const fullName = profileNameDraft.trim();
+    if (fullName.length < 2 || fullName.length > 80) {
+      setProfileError("Name must be between 2 and 80 characters.");
+      return;
+    }
+
+    setProfileSaving(true);
+    try {
+      let avatarPath;
+      if (profilePhotoFile) {
+        const extension = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[profilePhotoFile.type];
+        avatarPath = `${session.user.id}/avatar-${Date.now()}.${extension}`;
+        const { error: uploadError } = await supabase.storage
+          .from("profile-photos")
+          .upload(avatarPath, profilePhotoFile, { contentType: profilePhotoFile.type, upsert: false });
+        if (uploadError) throw uploadError;
+      }
+
+      const response = await fetch(`${API_BASE_URL}/me/profile`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ fullName, ...(avatarPath ? { avatarPath } : {}) }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not save your profile.");
+      setProfileData(result.profile);
+      setProfileNameDraft(result.profile.fullName);
+      setProfilePhotoFile(null);
+      setCustomizingProfile(false);
+      setProfileNotice("Profile updated.");
+    } catch (error) {
+      setProfileError(error.message || "Could not save your profile.");
+    } finally {
+      setProfileSaving(false);
+    }
+  }
+
   const filteredResources = useMemo(() => {
     return INITIAL_RESOURCES.filter((item) => {
       const matchesTag = selectedTag === "All" || item.tag === selectedTag;
@@ -607,14 +757,9 @@ export default function App() {
     setErrorMsg("");
   }
 
-  function handleSubmitRequest(e) {
+  async function handleSubmitRequest(e) {
     e.preventDefault();
     if (!activeResource) return;
-
-    if (!requesterName.trim()) {
-      setErrorMsg("Enter your name or student registration number to submit.");
-      return;
-    }
 
     if (activeResource.module === "venues") {
       const recurringBlock = getRecurringBlock(activeResource, selectedDay);
@@ -646,23 +791,35 @@ export default function App() {
       return;
     }
 
-    const newReq = {
-      id: `REQ-${Math.floor(102 + Math.random() * 898)}`,
+    const request = {
+      resourceId: activeResource.id,
       resourceTitle: activeResource.title,
       adminHub: activeResource.adminHub,
-      requester: requesterName.trim(),
       day: activeResource.module === "venues" ? selectedDay : null,
       timeSlot:
         activeResource.module === "venues" || activeResource.module === "sports"
           ? timeSlot
           : "Standard Campus Slot",
       notes: notes.trim() || "No extra equipment/notes specified",
-      status: "Pending",
-      permitCode: null,
     };
 
-    setRequests((prev) => [newReq, ...prev]);
-    closeModal();
+    try {
+      const response = await fetch(`${API_BASE_URL}/booking-requests`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify(request),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not save your request.");
+      setRequests((prev) => [result, ...prev]);
+      setRequestsLoadError("");
+      closeModal();
+    } catch (error) {
+      setErrorMsg(error.message || "Could not save your request. Check that the backend is running.");
+    }
   }
 
   function handleDecision(reqId, decision) {
@@ -682,6 +839,12 @@ export default function App() {
   }
 
   const byModule = (mod) => filteredResources.filter((r) => r.module === mod);
+  const displayName = profileData?.fullName || session.user.user_metadata?.full_name || "Student";
+  const roleDescription = profileRoles.length
+    ? profileRoles.map((role) => role.role === "super_admin"
+      ? "Super admin"
+      : `Approver${role.scopeId ? ` · ${role.scopeId}` : ""}`).join(", ")
+    : "Student";
 
   return (
     <div className="dashboard-shell">
@@ -700,29 +863,12 @@ export default function App() {
           <button type="button" className={`nav-item nav-tab ${activeTab === "requests" ? "selected" : ""}`} onClick={() => navigateToTab("requests")}><DashboardIcon name="requests" /> My requests <em>{requests.length}</em></button>
         </nav>
         <div className="sidebar-bottom">
-          <div className="role-caption">VIEW AS</div>
-          <div className="role-switcher" role="group" aria-label="Switch Role View">
-          <button
-            type="button"
-            className={`role-btn ${roleView === "user" ? "active" : ""}`}
-            onClick={() => setRoleView("user")}
-          >
-            Comrade
-          </button>
-          <button
-            type="button"
-            className={`role-btn ${roleView === "admin" ? "active" : ""}`}
-            onClick={() => setRoleView("admin")}
-          >
-            Admin
-          </button>
-          <button
-            type="button"
-            className={`role-btn ${roleView === "classRep" ? "active" : ""}`}
-            onClick={() => setRoleView("classRep")}
-          >
-            Class Rep
-          </button>
+          <div className="sidebar-account">
+            <div className="sidebar-account-copy"><b>{displayName}</b></div>
+            <button type="button" className="sidebar-signout" onClick={onSignOut}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h7v18h-7" /></svg>
+              <span>Sign out</span>
+            </button>
           </div>
           <div className="sidebar-note"><span className="online-dot" /> Campus services are online</div>
         </div>
@@ -731,7 +877,22 @@ export default function App() {
       <main className="main-panel" id="top">
         <header className="topbar">
           <div><span className="breadcrumb">Campus Nexa</span><span className="breadcrumb-sep">/</span><strong>{{ overview: "Dashboard", venues: "Class venues", sports: "Sports facilities", marketplace: "Marketplace", news: "Events & news", requests: "My requests" }[activeTab]}</strong></div>
-          <div className="topbar-user"><span className="avatar">{roleView === "admin" ? "A" : roleView === "classRep" ? "R" : "S"}</span><span><b>{roleView === "admin" ? "Admin Hub" : roleView === "classRep" ? "Class Rep" : "Campus User"}</b><small>{roleView === "admin" ? "Administrator" : roleView === "classRep" ? "Venue status" : "Student workspace"}</small></span></div>
+          <div className="topbar-account">
+            <button
+              type="button"
+              className="topbar-user profile-trigger"
+              onClick={openProfile}
+              aria-haspopup="dialog"
+              aria-expanded={profileOpen}
+              aria-label={`Open profile for ${displayName}`}
+            >
+              <span className="avatar">
+                {profilePhotoUrl ? <img src={profilePhotoUrl} alt="" /> : getNameInitials(displayName)}
+              </span>
+              <span><b>{displayName}</b></span>
+            </button>
+            <button type="button" className="topbar-signout" onClick={onSignOut}>Sign out</button>
+          </div>
         </header>
         <div className="dashboard-content">
           {activeTab === "venues" ? (
@@ -750,10 +911,10 @@ export default function App() {
                   <label className="search-wrap"><span className="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.5 15.5 4.2 4.2" /></svg></span><input type="search" className="search-input" placeholder="Search venues..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} /></label>
                   <label className="day-picker">Check availability for
                     <select className="select-input" value={selectedDay} onChange={(e) => setSelectedDay(e.target.value)}>
-                      <optgroup label="Weekdays Â· Classes">
+                      <optgroup label="Weekdays · Classes">
                         {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((day) => <option key={day} value={day}>{day}</option>)}
                       </optgroup>
-                      <optgroup label="Weekends Â· Student activities">
+                      <optgroup label="Weekends · Student activities">
                         {["Saturday", "Sunday"].map((day) => <option key={day} value={day}>{day}</option>)}
                       </optgroup>
                     </select>
@@ -831,6 +992,7 @@ export default function App() {
             </p>
           </div>
 
+          {requestsLoadError && <div className="alert-error">{requestsLoadError}</div>}
           <div className="requests-box">
             {requests.length === 0 ? (
               <p>No requests submitted yet.</p>
@@ -839,10 +1001,10 @@ export default function App() {
                 <div key={req.id} className="request-row">
                   <div>
                     <strong>
-                      {req.id} Â· {req.resourceTitle}
+                      {req.id} · {req.resourceTitle}
                     </strong>
                     <p>
-                      Routed to: <strong>{req.adminHub}</strong> Â· {req.day && <>Day: {req.day} Â· </>}Slot: {req.timeSlot} Â·
+                      Routed to: <strong>{req.adminHub}</strong> · {req.day && <>Day: {req.day} · </>}Slot: {req.timeSlot} ·
                       By: {req.requester}
                     </p>
                     <p>Notes: {req.notes}</p>
@@ -898,6 +1060,98 @@ export default function App() {
         </footer>
       </main>
 
+      {profileOpen && (
+        <div className="modal-backdrop profile-backdrop" onClick={() => setProfileOpen(false)}>
+          <section
+            className="profile-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profile-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className="profile-modal-header">
+              <div>
+                <p className="eyebrow">CAMPUS NEXA ACCOUNT</p>
+                <h2 id="profile-modal-title">{customizingProfile ? "Customize profile" : "Your profile"}</h2>
+              </div>
+              <button type="button" className="profile-close" aria-label="Close profile" onClick={() => setProfileOpen(false)}>×</button>
+            </header>
+
+            {profileLoadError && <div className="alert-error">{profileLoadError}</div>}
+            {profileError && <div className="alert-error">{profileError}</div>}
+            {profileNotice && <div className="profile-success" role="status">{profileNotice}</div>}
+
+            {customizingProfile ? (
+              <form className="profile-edit-form" onSubmit={saveProfile}>
+                <div className="profile-photo-edit">
+                  <div className="profile-large-avatar">
+                    {(profilePhotoPreview || profilePhotoUrl)
+                      ? <img src={profilePhotoPreview || profilePhotoUrl} alt="Profile preview" />
+                      : getNameInitials(displayName)}
+                  </div>
+                  <label className="profile-photo-label">
+                    Choose a photo
+                    <input type="file" accept="image/png,image/jpeg,image/webp" onChange={handleProfilePhotoChange} />
+                  </label>
+                  <small>JPG, PNG, or WebP · up to 5 MB</small>
+                </div>
+                <label className="form-field">
+                  Display name
+                  <input
+                    className="text-input"
+                    value={profileNameDraft}
+                    onChange={(event) => setProfileNameDraft(event.target.value)}
+                    minLength={2}
+                    maxLength={80}
+                    required
+                  />
+                </label>
+                <div className="profile-form-actions">
+                  <button
+                    type="button"
+                    className="profile-cancel"
+                    onClick={() => {
+                      setCustomizingProfile(false);
+                      setProfilePhotoFile(null);
+                      setProfileNameDraft(profileData?.fullName || displayName);
+                      setProfileError("");
+                    }}
+                  >Cancel</button>
+                  <button type="submit" className="btn btn-primary" disabled={profileSaving}>
+                    {profileSaving ? "Saving…" : "Save profile"}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <>
+                <div className="profile-summary">
+                  <div className="profile-large-avatar">
+                    {profilePhotoUrl ? <img src={profilePhotoUrl} alt="" /> : getNameInitials(displayName)}
+                  </div>
+                  <div><h3>{displayName}</h3><p>{roleDescription}</p></div>
+                </div>
+                <div className="profile-details">
+                  <div><span>Email</span><strong>{profileData?.email || session.user.email}</strong></div>
+                  <div><span>Student registration number</span><strong>{profileData?.studentId || "Not provided"}</strong></div>
+                  <div><span>Access</span><strong>{roleDescription}</strong></div>
+                  <div><span>Member since</span><strong>{profileData?.createdAt ? new Date(profileData.createdAt).toLocaleDateString() : "Loading…"}</strong></div>
+                </div>
+                <button
+                  type="button"
+                  className="profile-customize-button"
+                  onClick={() => {
+                    setProfileError("");
+                    setProfileNotice("");
+                    setProfileNameDraft(profileData?.fullName || displayName);
+                    setCustomizingProfile(true);
+                  }}
+                >Customize profile</button>
+              </>
+            )}
+          </section>
+        </div>
+      )}
+
       {activeResource && (
         <div className="modal-backdrop" onClick={closeModal}>
           <form
@@ -917,26 +1171,15 @@ export default function App() {
               <label className="form-field">
                 Preferred Day
                 <select className="select-input" value={selectedDay} onChange={(e) => setSelectedDay(e.target.value)}>
-                  <optgroup label="Weekdays Â· Classes">
+                  <optgroup label="Weekdays · Classes">
                     {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((day) => <option key={day} value={day}>{day}</option>)}
                   </optgroup>
-                  <optgroup label="Weekends Â· Student activities">
+                  <optgroup label="Weekends · Student activities">
                     {["Saturday", "Sunday"].map((day) => <option key={day} value={day}>{day}</option>)}
                   </optgroup>
                 </select>
               </label>
             )}
-
-            <label className="form-field">
-              Your Name / Student ID
-              <input
-                type="text"
-                className="text-input"
-                placeholder="e.g., Austine Ouma Â· IN13/00152/23"
-                value={requesterName}
-                onChange={(e) => setRequesterName(e.target.value)}
-              />
-            </label>
 
             {(activeResource.module === "venues" ||
               activeResource.module === "sports") && (
