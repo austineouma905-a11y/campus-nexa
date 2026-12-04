@@ -1,0 +1,1673 @@
+[
+  {
+    "officialName": "COMP LAB 5",
+    "capacity": null,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "COMP LAB 6",
+    "capacity": null,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "FONDLAB1",
+    "capacity": 40,
+    "scheduledPeriods": {
+      "Wednesday": [
+        "09:00 AM - 11:00 AM"
+      ],
+      "Friday": [
+        "01:00 PM - 03:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "FONDLAB2",
+    "capacity": 40,
+    "scheduledPeriods": {
+      "Wednesday": [
+        "11:00 AM - 01:00 PM"
+      ],
+      "Friday": [
+        "01:00 PM - 03:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU ATG1",
+    "capacity": 10,
+    "scheduledPeriods": {
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU C11",
+    "capacity": 150,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "11:00 AM - 01:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU C12",
+    "capacity": 70,
+    "scheduledPeriods": {
+      "Monday": [
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU C22",
+    "capacity": 350,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "11:00 AM - 01:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU C31",
+    "capacity": 350,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU CG1",
+    "capacity": 150,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU CG3",
+    "capacity": 70,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU LG1",
+    "capacity": 20,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU LG2",
+    "capacity": 20,
+    "scheduledPeriods": {
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU LG3",
+    "capacity": 20,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU LG5",
+    "capacity": 20,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Tuesday": [
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU LH 1",
+    "capacity": 150,
+    "scheduledPeriods": {}
+  },
+  {
+    "officialName": "KSU LH 20",
+    "capacity": 180,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU LH 23",
+    "capacity": 180,
+    "scheduledPeriods": {
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Friday": [
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU LH 26",
+    "capacity": 180,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM"
+      ],
+      "Wednesday": [
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU LH 27",
+    "capacity": 180,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU LH 33",
+    "capacity": 180,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU LH 38",
+    "capacity": 180,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Friday": [
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU LH1",
+    "capacity": 150,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU PV1",
+    "capacity": 200,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU PV2",
+    "capacity": 350,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU PVG",
+    "capacity": 300,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC12",
+    "capacity": 130,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC13",
+    "capacity": 150,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC14",
+    "capacity": 45,
+    "scheduledPeriods": {
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM"
+      ],
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "03:00 PM - 05:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC21",
+    "capacity": 220,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC22",
+    "capacity": 130,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC23",
+    "capacity": 150,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC24",
+    "capacity": 45,
+    "scheduledPeriods": {
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM"
+      ],
+      "Monday": [
+        "09:00 AM - 11:00 AM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC31",
+    "capacity": 220,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC32",
+    "capacity": 130,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC33",
+    "capacity": 150,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC34",
+    "capacity": 45,
+    "scheduledPeriods": {
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "01:00 PM - 03:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM"
+      ],
+      "Monday": [
+        "11:00 AM - 01:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC41",
+    "capacity": 220,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC42",
+    "capacity": 130,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC43",
+    "capacity": 150,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC44",
+    "capacity": 70,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC51",
+    "capacity": 220,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC52",
+    "capacity": 130,
+    "scheduledPeriods": {
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC53",
+    "capacity": 150,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TC54",
+    "capacity": 70,
+    "scheduledPeriods": {
+      "Monday": [
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "03:00 PM - 05:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TCG2",
+    "capacity": 130,
+    "scheduledPeriods": {
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "KSU TCG4",
+    "capacity": 45,
+    "scheduledPeriods": {
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "03:00 PM - 05:00 PM"
+      ],
+      "Friday": [
+        "11:00 AM - 01:00 PM",
+        "03:00 PM - 05:00 PM"
+      ]
+    }
+  },
+  {
+    "officialName": "SAGINI",
+    "capacity": 300,
+    "scheduledPeriods": {
+      "Monday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Thursday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Tuesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Friday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ],
+      "Wednesday": [
+        "09:00 AM - 11:00 AM",
+        "11:00 AM - 01:00 PM",
+        "01:00 PM - 03:00 PM",
+        "03:00 PM - 05:00 PM",
+        "05:00 PM - 07:00 PM"
+      ]
+    }
+  }
+]

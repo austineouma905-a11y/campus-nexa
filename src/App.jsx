@@ -1,7 +1,8 @@
-﻿import { useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import "./App.css";
+import officialVenueRooms from "./officialVenueRooms.json";
 
-const INITIAL_RESOURCES = [
+const BASE_RESOURCES = [
   // Venues (Class / Lecture / Seminar / Event)
   ...[1, 2, 3, 4, 5].flatMap((floor) =>
     [1, 2, 3, ...(floor >= 3 ? [4, 5] : [])].map((hall) => ({
@@ -83,13 +84,13 @@ const INITIAL_RESOURCES = [
     title: "AT",
     tag: "Lecture Hall",
     adminHub: "Hall / Class Admin",
-    description: "AT is the large hall in the Old Amphitheater. Reserved for SDA on Saturdays and Catholic Mass on Sunday mornings.",
+    description: "AT is the large hall in the Old Amphitheater. Reserved for SDA on Saturdays and Catholic Mass on Sundays from approximately 8:00 AM to 2:00 PM.",
     meta: "Old Amphitheater",
     available: true,
     blockedSlot: "",
     recurringBlocks: {
       Saturday: { allDay: true, label: "Reserved for SDA" },
-      Sunday: { slots: [0, 1, 2], label: "Catholic Mass, approximately 8:00 AM - 2:00 PM" },
+      Sunday: { timeRange: { start: "08:00 AM", end: "02:00 PM" }, label: "Catholic Mass, approximately 8:00 AM - 2:00 PM" },
     },
     actionLabel: "Request Booking",
   },
@@ -358,6 +359,101 @@ const INITIAL_RESOURCES = [
   },
 ];
 
+function roomDisplayName(officialName) {
+  const name = officialName.replace(/^KSU\s+/i, "");
+  if (name.toUpperCase() === "SAGINI") return "Sagini Hall";
+  if (name.toUpperCase().startsWith("COMP LAB")) return name.replace("COMP LAB", "Lab");
+  return name;
+}
+
+function roomBuilding(officialName) {
+  const name = officialName.replace(/^KSU\s+/i, "").toUpperCase();
+  if (name.startsWith("TCG") || name.startsWith("TC")) return "Tuition Complex (TC)";
+  if (/^C(?:G|\d)/.test(name)) return "C Block";
+  if (name.startsWith("PV")) return "Pavilion";
+  if (name.startsWith("COMP LAB")) return "Computer Labs";
+  if (name.startsWith("FONDLAB")) return "Foundation Labs";
+  if (name.startsWith("SAGINI")) return "School Hospital (Annex)";
+  if (name.startsWith("LH")) return "Main Campus Lecture Halls";
+  if (name.startsWith("LG")) return "Main Campus Tutorial Rooms";
+  if (name.startsWith("ATG")) return "Old Amphitheater";
+  return "Main Campus Classrooms";
+}
+
+function roomFloor(officialName) {
+  const name = officialName.replace(/^KSU\s+/i, "").toUpperCase();
+  const tcRoom = name.match(/^TC([1-5])\d$/);
+  if (tcRoom) return `${["", "First", "Second", "Third", "Fourth", "Fifth"][Number(tcRoom[1])]} Floor`;
+  if (name.startsWith("TCG") || name === "PVG") return "Ground Floor";
+  if (name === "PV1") return "First Floor";
+  if (name === "PV2") return "Second Floor";
+  return "Floor not specified";
+}
+
+const venueRooms = officialVenueRooms.filter(
+  ({ officialName }) => roomBuilding(officialName) !== "Main Campus Classrooms"
+);
+
+const officialCapacities = new Map(
+  venueRooms.map(({ officialName, capacity }) => [
+    roomDisplayName(officialName).toLowerCase().replace(/[^a-z0-9]/g, ""),
+    capacity,
+  ])
+);
+const officialSchedules = new Map(
+  venueRooms.map(({ officialName, scheduledPeriods }) => [
+    roomDisplayName(officialName).toLowerCase().replace(/[^a-z0-9]/g, ""),
+    scheduledPeriods,
+  ])
+);
+const normalizedExistingVenueNames = new Set(
+  BASE_RESOURCES.filter((item) => item.module === "venues").map((item) =>
+    item.title.toLowerCase().replace(/[^a-z0-9]/g, "")
+  )
+);
+const seenOfficialRoomNames = new Set();
+const OFFICIAL_ROOM_RESOURCES = venueRooms
+  .filter(({ officialName }) => {
+    const normalizedName = roomDisplayName(officialName).toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (normalizedExistingVenueNames.has(normalizedName) || seenOfficialRoomNames.has(normalizedName)) return false;
+    seenOfficialRoomNames.add(normalizedName);
+    return true;
+  })
+  .map(({ officialName, capacity, scheduledPeriods }) => {
+    const title = roomDisplayName(officialName);
+    return {
+      id: `official-room-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+      module: "venues",
+      building: roomBuilding(officialName),
+      floor: roomFloor(officialName),
+      title,
+      tag: /lab/i.test(title) ? "Laboratory" : /^(LH|Sagini)/i.test(title) ? "Lecture Hall" : "Class Venue",
+      adminHub: /lab/i.test(title) ? "Lab / Class Admin" : "Hall / Class Admin",
+      description: `${officialName} is listed in the official 2026 teaching timetable.${capacity ? ` Seating capacity: ${capacity}.` : ""}`,
+      meta: `${officialName}${capacity ? ` · Capacity: ${capacity}` : " · Capacity not stated"}`,
+      available: true,
+      scheduledPeriods,
+      blockedSlot: "",
+      actionLabel: "Request Booking",
+    };
+  });
+
+const INITIAL_RESOURCES = [
+  ...BASE_RESOURCES.map((item) => {
+    if (item.module !== "venues") return item;
+    const normalizedTitle = item.title.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const capacity = officialCapacities.get(normalizedTitle);
+    const scheduledPeriods = officialSchedules.get(normalizedTitle);
+    if (!capacity && !scheduledPeriods) return item;
+    return {
+      ...item,
+      ...(capacity ? { meta: `${item.meta} · Capacity: ${capacity}` } : {}),
+      ...(scheduledPeriods ? { scheduledPeriods } : {}),
+    };
+  }),
+  ...OFFICIAL_ROOM_RESOURCES,
+];
+
 const INITIAL_REQUESTS = [
   {
     id: "REQ-101",
@@ -385,6 +481,34 @@ function getRecurringBlock(item, day) {
   return item.recurringBlocks?.[day] ?? null;
 }
 
+function parseClockMinutes(value) {
+  const match = value.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  if (!match) return null;
+  const hour = Number(match[1]) % 12 + (match[3].toUpperCase() === "PM" ? 12 : 0);
+  return hour * 60 + Number(match[2]);
+}
+
+function isRecurringSlotBlocked(item, day, slot) {
+  const block = getRecurringBlock(item, day);
+  if (!block) return false;
+  if (block.allDay) return true;
+  const slotIndex = VENUE_TIME_SLOTS.indexOf(slot);
+  if (block.slots?.includes(slotIndex)) return true;
+  if (!block.timeRange || !slot) return false;
+  const [slotStart, slotEnd] = slot.split(" - ");
+  const slotStartMinutes = parseClockMinutes(slotStart);
+  const slotEndMinutes = parseClockMinutes(slotEnd);
+  const blockStartMinutes = parseClockMinutes(block.timeRange.start);
+  const blockEndMinutes = parseClockMinutes(block.timeRange.end);
+  return [slotStartMinutes, slotEndMinutes, blockStartMinutes, blockEndMinutes].every(Number.isFinite)
+    && slotStartMinutes < blockEndMinutes
+    && blockStartMinutes < slotEndMinutes;
+}
+
+function getVenueStatusKey(venueId, day, slot) {
+  return `${venueId}|${day}|${slot}`;
+}
+
 const SPORTS_TIME_SLOTS = [
   "08:00 AM - 10:00 AM",
   "10:00 AM - 12:00 PM",
@@ -393,7 +517,7 @@ const SPORTS_TIME_SLOTS = [
 ];
 
 export default function App() {
-  const [roleView, setRoleView] = useState("user"); // "user" | "admin"
+  const [roleView, setRoleView] = useState("user"); // "user" | "admin" | "classRep"
   const [activeTab, setActiveTab] = useState(() => {
     try {
       const savedTab = window.sessionStorage.getItem("campus-nexa-active-tab");
@@ -405,6 +529,14 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTag, setSelectedTag] = useState("All");
   const [requests, setRequests] = useState(INITIAL_REQUESTS);
+  const [selectedVenueSlot, setSelectedVenueSlot] = useState(VENUE_TIME_SLOTS[0]);
+  const [venueStatuses, setVenueStatuses] = useState(() => {
+    try {
+      return JSON.parse(window.localStorage.getItem("campus-nexa-venue-statuses") || "{}");
+    } catch {
+      return {};
+    }
+  });
 
   // Booking / Request Modal State
   const [activeResource, setActiveResource] = useState(null);
@@ -413,6 +545,30 @@ export default function App() {
   const [timeSlot, setTimeSlot] = useState(VENUE_TIME_SLOTS[0]);
   const [notes, setNotes] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    function syncVenueStatuses(event) {
+      if (event.key !== "campus-nexa-venue-statuses") return;
+      try {
+        setVenueStatuses(JSON.parse(event.newValue || "{}"));
+      } catch {
+        setVenueStatuses({});
+      }
+    }
+    window.addEventListener("storage", syncVenueStatuses);
+    return () => window.removeEventListener("storage", syncVenueStatuses);
+  }, []);
+
+  function markVenueStatus(resource, status) {
+    const key = getVenueStatusKey(resource.id, selectedDay, selectedVenueSlot);
+    const nextStatuses = { ...venueStatuses, [key]: status };
+    setVenueStatuses(nextStatuses);
+    try {
+      window.localStorage.setItem("campus-nexa-venue-statuses", JSON.stringify(nextStatuses));
+    } catch {
+      // Keep this tab's status usable if browser storage is unavailable.
+    }
+  }
 
   function navigateToTab(tab) {
     setActiveTab(tab);
@@ -441,7 +597,7 @@ export default function App() {
 
   function openRequestModal(resource) {
     setActiveResource(resource);
-    setTimeSlot(resource.module === "venues" ? VENUE_TIME_SLOTS[0] : SPORTS_TIME_SLOTS[0]);
+    setTimeSlot(resource.module === "venues" ? selectedVenueSlot : SPORTS_TIME_SLOTS[0]);
     setErrorMsg("");
     setNotes("");
   }
@@ -462,9 +618,18 @@ export default function App() {
 
     if (activeResource.module === "venues") {
       const recurringBlock = getRecurringBlock(activeResource, selectedDay);
-      const slotIndex = VENUE_TIME_SLOTS.indexOf(timeSlot);
-      if (recurringBlock?.allDay || recurringBlock?.slots?.includes(slotIndex)) {
+      if (isRecurringSlotBlocked(activeResource, selectedDay, timeSlot)) {
         setErrorMsg(`Schedule conflict: ${recurringBlock.label}. Pick another day or time.`);
+        return;
+      }
+      const repStatus = venueStatuses[getVenueStatusKey(activeResource.id, selectedDay, timeSlot)];
+      if (repStatus === "in-use") {
+        setErrorMsg("The class representative marked this venue as in use for that period.");
+        return;
+      }
+      const hasScheduledClass = activeResource.scheduledPeriods?.[selectedDay]?.includes(timeSlot);
+      if (hasScheduledClass && repStatus !== "available") {
+        setErrorMsg("A class representative must confirm this scheduled class period is available before you can request the venue.");
         return;
       }
     }
@@ -542,14 +707,21 @@ export default function App() {
             className={`role-btn ${roleView === "user" ? "active" : ""}`}
             onClick={() => setRoleView("user")}
           >
-            Campus User
+            Comrade
           </button>
           <button
             type="button"
             className={`role-btn ${roleView === "admin" ? "active" : ""}`}
             onClick={() => setRoleView("admin")}
           >
-            Admin Hub
+            Admin
+          </button>
+          <button
+            type="button"
+            className={`role-btn ${roleView === "classRep" ? "active" : ""}`}
+            onClick={() => setRoleView("classRep")}
+          >
+            Class Rep
           </button>
           </div>
           <div className="sidebar-note"><span className="online-dot" /> Campus services are online</div>
@@ -559,18 +731,23 @@ export default function App() {
       <main className="main-panel" id="top">
         <header className="topbar">
           <div><span className="breadcrumb">Campus Nexa</span><span className="breadcrumb-sep">/</span><strong>{{ overview: "Dashboard", venues: "Class venues", sports: "Sports facilities", marketplace: "Marketplace", news: "Events & news", requests: "My requests" }[activeTab]}</strong></div>
-          <div className="topbar-user"><span className="avatar">{roleView === "admin" ? "A" : "S"}</span><span><b>{roleView === "admin" ? "Admin Hub" : "Campus User"}</b><small>{roleView === "admin" ? "Administrator" : "Student workspace"}</small></span></div>
+          <div className="topbar-user"><span className="avatar">{roleView === "admin" ? "A" : roleView === "classRep" ? "R" : "S"}</span><span><b>{roleView === "admin" ? "Admin Hub" : roleView === "classRep" ? "Class Rep" : "Campus User"}</b><small>{roleView === "admin" ? "Administrator" : roleView === "classRep" ? "Venue status" : "Student workspace"}</small></span></div>
         </header>
         <div className="dashboard-content">
           {activeTab === "venues" ? (
             <>
               <section className="welcome-row tab-welcome">
-                <div><p className="eyebrow">CAMPUS SPACES</p><h1>Find your next venue.</h1><p>Explore lecture halls and event spaces, check availability, and send a booking request.</p></div>
-                <div className="venue-summary"><span className="online-dot" /><b>{INITIAL_RESOURCES.filter((item) => item.module === "venues" && item.available).length} spaces available</b><small>{selectedDay} Â· Tuition Complex &amp; C Block</small></div>
+                <div><p className="eyebrow">CAMPUS SPACES</p><h1>{roleView === "classRep" ? "Confirm venue use." : "Find your next venue."}</h1><p>{roleView === "classRep" ? "Select a day and period, then mark each venue in use or available." : "Explore lecture halls and event spaces, check availability, and send a booking request."}</p></div>
+                <div className="venue-summary"><span className="online-dot" /><b>{INITIAL_RESOURCES.filter((item) => {
+                  const recurring = getRecurringBlock(item, selectedDay);
+                  const repStatus = venueStatuses[getVenueStatusKey(item.id, selectedDay, selectedVenueSlot)];
+                  const hasScheduledClass = item.scheduledPeriods?.[selectedDay]?.includes(selectedVenueSlot);
+                  return item.module === "venues" && item.available && !isRecurringSlotBlocked(item, selectedDay, selectedVenueSlot) && (hasScheduledClass ? repStatus === "available" : repStatus !== "in-use");
+                }).length} spaces available</b><small>{selectedDay} · {selectedVenueSlot}</small></div>
               </section>
               <section className="venue-toolbar" aria-label="Filter class venues">
                 <div className="availability-controls">
-                  <label className="search-wrap"><span>âŒ•</span><input type="search" className="search-input" placeholder="Search venues..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} /></label>
+                  <label className="search-wrap"><span className="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.5 15.5 4.2 4.2" /></svg></span><input type="search" className="search-input" placeholder="Search venues..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} /></label>
                   <label className="day-picker">Check availability for
                     <select className="select-input" value={selectedDay} onChange={(e) => setSelectedDay(e.target.value)}>
                       <optgroup label="Weekdays Â· Classes">
@@ -581,6 +758,11 @@ export default function App() {
                       </optgroup>
                     </select>
                   </label>
+                  <label className="day-picker">Class period
+                    <select className="select-input" value={selectedVenueSlot} onChange={(e) => setSelectedVenueSlot(e.target.value)}>
+                      {VENUE_TIME_SLOTS.map((slot) => <option key={slot} value={slot}>{slot}</option>)}
+                    </select>
+                  </label>
                 </div>
                 <div className="filter-pills">
                   {["All", ...new Set(INITIAL_RESOURCES.filter((item) => item.module === "venues").map((item) => item.tag))].map((tag) => (
@@ -588,7 +770,7 @@ export default function App() {
                   ))}
                 </div>
               </section>
-              <ModuleBlock id="venues" title="Campus venues" subtitle="Browse available buildings by floor, with a day choice for weekday classes and weekend student activities." items={byModule("venues")} onAction={openRequestModal} groupByFloor groupByBuilding selectedDay={selectedDay} />
+              <ModuleBlock id="venues" title="Campus venues" subtitle="Only periods with a class in the timetable wait for rep confirmation. Periods without a scheduled class show as available unless a rep marks them in use." items={byModule("venues")} onAction={openRequestModal} groupByFloor groupByBuilding selectedDay={selectedDay} selectedSlot={selectedVenueSlot} venueStatuses={venueStatuses} roleView={roleView} onMarkStatus={markVenueStatus} />
             </>
           ) : (
             <>
@@ -1029,31 +1211,61 @@ function DashboardIcon({ name }) {
   );
 }
 
-function ModuleBlock({ id, title, subtitle, items, onAction, alt = false, groupByFloor = false, groupByBuilding = false, selectedDay }) {
+function ModuleBlock({ id, title, subtitle, items, onAction, alt = false, groupByFloor = false, groupByBuilding = false, selectedDay, selectedSlot, venueStatuses = {}, roleView, onMarkStatus }) {
   const renderCards = (cards) => (
     <div className="grid">
       {cards.map((item) => (
         (() => {
         const recurringBlock = selectedDay ? getRecurringBlock(item, selectedDay) : null;
         const unavailable = !item.available || recurringBlock?.allDay;
-        const partiallyBooked = !unavailable && recurringBlock?.slots?.length > 0;
+        const recurringSlotBlocked = !unavailable && isRecurringSlotBlocked(item, selectedDay, selectedSlot);
+        const repStatus = selectedDay && selectedSlot
+          ? venueStatuses[getVenueStatusKey(item.id, selectedDay, selectedSlot)]
+          : null;
+        const hasScheduledClass = item.scheduledPeriods?.[selectedDay]?.includes(selectedSlot);
+        const statusLabel = unavailable
+          ? "Unavailable"
+          : repStatus === "in-use"
+          ? "In use"
+          : recurringSlotBlocked
+          ? "In use"
+          : repStatus === "available"
+          ? "Available"
+          : hasScheduledClass
+          ? "Awaiting rep"
+          : "Available";
+        const statusClass = unavailable || repStatus === "in-use"
+          ? "status-busy"
+          : hasScheduledClass && !repStatus
+          ? "status-pending"
+          : recurringSlotBlocked
+          ? "status-busy"
+          : "status-available";
+        const slotUnavailable = unavailable || recurringSlotBlocked || repStatus === "in-use";
         return (
         <article key={item.id} className="card">
           <div>
             <div className="card-top">
               <span className="card-tag">{item.tag}</span>
-              <span className={`status-badge ${unavailable ? "status-busy" : "status-available"}`}>
-                {unavailable ? "Unavailable" : partiallyBooked ? "Partially booked" : "Available"}
+              <span className={`status-badge ${statusClass}`}>
+                {statusLabel}
               </span>
             </div>
             <h3 style={{ marginTop: "0.7rem" }}>{item.title}</h3>
             <p>{item.description}</p>
             {recurringBlock && <p className="card-meta">{recurringBlock.label}</p>}
+            {roleView === "classRep" && selectedDay && selectedSlot && (
+              <div className="rep-status-controls" aria-label={`Class representative status for ${item.title}`}>
+                <small>Confirm {selectedDay}, {selectedSlot}</small>
+                <button type="button" className={repStatus === "in-use" ? "rep-status-button selected-in-use" : "rep-status-button"} aria-pressed={repStatus === "in-use"} onClick={() => onMarkStatus(item, "in-use")}>Mark in use</button>
+                <button type="button" className={repStatus === "available" ? "rep-status-button selected-available" : "rep-status-button"} aria-pressed={repStatus === "available"} onClick={() => onMarkStatus(item, "available")}>Mark available</button>
+              </div>
+            )}
           </div>
           <div>
             <div className="card-meta">{item.meta}</div>
-            <button type="button" className="card-btn" style={{ marginTop: "0.75rem" }} disabled={unavailable} onClick={() => onAction(item)}>
-              {unavailable ? "Currently Unavailable" : item.actionLabel}
+            <button type="button" className="card-btn" style={{ marginTop: "0.75rem" }} disabled={slotUnavailable} onClick={() => onAction(item)}>
+              {slotUnavailable ? "Currently Unavailable" : item.actionLabel}
             </button>
           </div>
         </article>
