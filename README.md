@@ -23,6 +23,8 @@ where u.email = 'austineouma905@gmail.com'
 
 Students can upload their student ID and a selfie; the account remains restricted until the super admin approves it. This is a manual photo comparison, not automated liveness or proof that a card is genuine. Provide an in-person alternative and explain retention and access before collecting real student images.
 
+Set `RESEND_API_KEY`, `MAIL_FROM`, and `APP_URL` in `backend/.env` to email every assigned super admin when a student submits verification. Create a Resend API key and verify the sender domain before using it. The notice contains no student ID or images. The submission screen reports if the provider could not send the email.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

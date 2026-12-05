@@ -2,6 +2,7 @@
 import "./App.css";
 import "./ProfileModal.css";
 import "./StudentVerification.css";
+import { useRef } from "react";
 import officialVenueRooms from "./officialVenueRooms.json";
 import { supabase } from "./lib/supabase.js";
 
@@ -536,10 +537,28 @@ export default function App({ session, onSignOut }) {
   const [verificationNotice, setVerificationNotice] = useState("");
   const [idImageFile, setIdImageFile] = useState(null);
   const [faceImageFile, setFaceImageFile] = useState(null);
+  const [faceImagePreview, setFaceImagePreview] = useState("");
+  const [selfieCameraOpen, setSelfieCameraOpen] = useState(false);
+  const [selfieCameraStream, setSelfieCameraStream] = useState(null);
+  const selfieVideoRef = useRef(null);
   const [verificationBusy, setVerificationBusy] = useState(false);
   const [verificationConsent, setVerificationConsent] = useState(false);
   const [verificationQueue, setVerificationQueue] = useState([]);
   const isSuperAdmin = profileRoles.some((assignment) => assignment.role === "super_admin");
+
+  useEffect(() => {
+    if (selfieVideoRef.current && selfieCameraStream) {
+      selfieVideoRef.current.srcObject = selfieCameraStream;
+      selfieVideoRef.current.play().catch(() => {});
+    }
+    return () => {
+      if (selfieCameraStream) selfieCameraStream.getTracks().forEach((track) => track.stop());
+    };
+  }, [selfieCameraStream, selfieCameraOpen]);
+
+  useEffect(() => () => {
+    if (faceImagePreview) URL.revokeObjectURL(faceImagePreview);
+  }, [faceImagePreview]);
   const [profileLoadError, setProfileLoadError] = useState("");
   const [profilePhotoUrl, setProfilePhotoUrl] = useState("");
   const [profilePhotoPreview, setProfilePhotoPreview] = useState("");
@@ -664,14 +683,61 @@ export default function App({ session, onSignOut }) {
         throw new Error(result.error || "Could not submit verification.");
       }
       setVerificationStatus(result);
-      setVerificationNotice("Your photos were submitted to the super admin for review.");
+      setVerificationNotice(result.notificationSent
+        ? "Your photos were submitted, and the super admin was emailed."
+        : "Your photos were submitted, but the admin email could not be sent. Please contact the super admin.");
       setIdImageFile(null);
       setFaceImageFile(null);
+      setFaceImagePreview("");
     } catch (error) {
       setVerificationError(error.message || "Could not submit verification.");
     } finally {
       setVerificationBusy(false);
     }
+  }
+
+  async function openSelfieCamera() {
+    setVerificationError("");
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setVerificationError("This browser cannot open a camera. Use a recent browser over HTTPS or localhost.");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+      setSelfieCameraStream(stream);
+      setSelfieCameraOpen(true);
+    } catch (error) {
+      setVerificationError(error.name === "NotAllowedError"
+        ? "Allow camera access in your browser settings, then try again."
+        : "Could not open the camera. Check that it is connected and not being used by another app.");
+    }
+  }
+
+  function closeSelfieCamera() {
+    selfieCameraStream?.getTracks().forEach((track) => track.stop());
+    setSelfieCameraStream(null);
+    setSelfieCameraOpen(false);
+  }
+
+  function captureSelfie() {
+    const video = selfieVideoRef.current;
+    if (!video?.videoWidth || !video.videoHeight) {
+      setVerificationError("The camera is still starting. Try capturing again in a moment.");
+      return;
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        setVerificationError("Could not capture the selfie. Please try again.");
+        return;
+      }
+      setFaceImageFile(new File([blob], "student-selfie.jpg", { type: "image/jpeg" }));
+      setFaceImagePreview(URL.createObjectURL(blob));
+      closeSelfieCamera();
+    }, "image/jpeg", 0.9);
   }
 
   async function decideStudentVerification(userId, decision) {
@@ -1034,12 +1100,20 @@ export default function App({ session, onSignOut }) {
                     <small>Make sure your name and registration number are readable.</small>
                   </label>
                   <label className="form-field">Take a selfie
-                    <input type="file" accept="image/*" capture="user" onChange={(event) => setFaceImageFile(event.target.files?.[0] || null)} required />
-                    <small>Use a clear, recent photo with your face visible.</small>
+                    {faceImagePreview ? <div className="selfie-captured"><img src={faceImagePreview} alt="Captured selfie preview" /><button type="button" className="btn btn-secondary" onClick={() => { setFaceImageFile(null); setFaceImagePreview(""); openSelfieCamera(); }}>Retake selfie</button></div> : <button type="button" className="btn btn-secondary selfie-open-camera" onClick={openSelfieCamera}>Take selfie with camera</button>}
+                    <small>The camera opens so you can take a new selfie. File uploads are not used for this step.</small>
                   </label>
                   <label className="verification-consent"><input type="checkbox" checked={verificationConsent} onChange={(event) => setVerificationConsent(event.target.checked)} required /> I agree to submit these images for student verification. The super admin can view them for review, and they will be deleted after a decision. If I prefer not to upload them, I can ask the super admin about in-person verification.</label>
                   <button className="btn btn-primary" type="submit" disabled={verificationBusy}>{verificationBusy ? "Submitting…" : "Submit for review"}</button>
                 </form>
+                {selfieCameraOpen && <div className="modal-backdrop selfie-camera-backdrop" onClick={closeSelfieCamera}>
+                  <section className="selfie-camera-modal" role="dialog" aria-modal="true" aria-label="Take a selfie" onClick={(event) => event.stopPropagation()}>
+                    <h3>Take a selfie</h3>
+                    <p>Position your face in the frame, then capture your photo.</p>
+                    <video ref={selfieVideoRef} autoPlay playsInline muted />
+                    <div className="selfie-camera-actions"><button type="button" className="btn btn-primary" onClick={captureSelfie}>Capture selfie</button><button type="button" className="btn btn-secondary" onClick={closeSelfieCamera}>Cancel</button></div>
+                  </section>
+                </div>}
               </>}
             </section>
           ) : activeTab === "venues" ? (

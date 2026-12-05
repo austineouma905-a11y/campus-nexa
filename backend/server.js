@@ -9,6 +9,9 @@ const port = Number(process.env.PORT) || 3000;
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabasePublishableKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const resendApiKey = process.env.RESEND_API_KEY;
+const mailFrom = process.env.MAIL_FROM;
+const appUrl = process.env.APP_URL;
 
 if (!process.env.DATABASE_URL) {
   throw new Error('DATABASE_URL is missing. Add it to backend/.env.');
@@ -149,6 +152,30 @@ async function storageAdminRequest(path, options = {}) {
   });
 }
 
+async function notifySuperAdminsOfPendingVerification() {
+  if (!resendApiKey || !mailFrom) return false;
+  const admins = await pool.query(
+    `select distinct lower(u.email) as email
+     from public.role_assignments r join auth.users u on u.id = r.user_id
+     where r.role = 'super_admin' and u.email is not null`
+  );
+  if (!admins.rowCount) return false;
+  const text = `A student verification is waiting for review in Campus Nexa. Sign in with your super admin account and open Student verification.${appUrl ? `\n\n${appUrl}` : ''}`;
+  const results = await Promise.all(admins.rows.map(async ({ email }) => {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${resendApiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: mailFrom, to: [email], subject: 'Student verification needs review', text }),
+    });
+    if (!response.ok) {
+      console.error('Could not send a student verification notification. Email provider returned:', response.status);
+      return false;
+    }
+    return true;
+  }));
+  return results.every(Boolean);
+}
+
 app.get('/api/verification/me', async (req, res) => {
   try {
     const result = await pool.query(
@@ -178,6 +205,7 @@ app.post('/api/verification/submit', async (req, res) => {
     if (!profile.rows[0]?.student_id) return res.status(400).json({ error: 'Add your student registration number first.' });
     const existing = await pool.query('select status from public.student_verifications where user_id = $1', [req.authUser.id]);
     if (existing.rows[0]?.status === 'verified') return res.status(409).json({ error: 'Your student account is already verified.' });
+    if (existing.rows[0]?.status === 'pending') return res.status(409).json({ error: 'Your verification is already waiting for review.' });
     const result = await pool.query(
       `insert into public.student_verifications (user_id, status, id_image_path, face_image_path, submitted_at, consented_at, reviewed_at, reviewed_by, review_note, updated_at)
        values ($1, 'pending', $2, $3, now(), now(), null, null, null, now())
@@ -187,7 +215,13 @@ app.post('/api/verification/submit', async (req, res) => {
        returning status, submitted_at as "submittedAt"`,
       [req.authUser.id, idImagePath, faceImagePath]
     );
-    res.status(201).json(result.rows[0]);
+    let notificationSent = false;
+    try {
+      notificationSent = await notifySuperAdminsOfPendingVerification();
+    } catch (error) {
+      console.error('Student verification notification failed:', error.message);
+    }
+    res.status(201).json({ ...result.rows[0], notificationSent });
   } catch (error) {
     console.error('Could not submit student verification:', error.message);
     res.status(500).json({ error: 'Could not submit verification.' });

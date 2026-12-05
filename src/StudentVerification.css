@@ -17,4 +17,14 @@
 .verification-images img{display:block;width:100%;max-height:380px;object-fit:contain;border:1px solid #e5eaf2;border-radius:8px;background:#f5f7fb}
 .verification-images figcaption{margin-top:6px;color:#66738a;font-size:12px}
 .verification-review-actions{display:flex;gap:10px}
+.selfie-open-camera{align-self:flex-start}
+.btn-secondary{border:1px solid #d7deea;background:#fff;color:#38455e}
+.selfie-captured{display:grid;justify-items:start;gap:10px}
+.selfie-captured img{width:min(100%,320px);max-height:320px;object-fit:cover;border:1px solid #dce2ec;border-radius:10px}
+.selfie-camera-backdrop{z-index:80}
+.selfie-camera-modal{display:grid;gap:14px;width:min(100%,560px);padding:22px;border-radius:14px;background:#fff;box-shadow:0 20px 50px #14203c40}
+.selfie-camera-modal h3{color:#202c45}
+.selfie-camera-modal p{color:#758197;font-size:13px}
+.selfie-camera-modal video{width:100%;max-height:65vh;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1);border-radius:10px;background:#111}
+.selfie-camera-actions{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:560px){.verification-images{grid-template-columns:1fr}.student-verification-panel{margin:12px;padding:20px}}
