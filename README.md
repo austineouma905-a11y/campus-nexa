@@ -1,5 +1,11 @@
 # React + Vite
 
+## Authentication security setup
+
+Apply `backend/migrations/004_login_attempts.sql` to the Supabase database before using the API login route. The signup form requires at least 8 characters, uppercase and lowercase letters, a number, and a symbol. Set the same password strength policy in Supabase Auth settings so it is enforced for every signup path.
+
+Password sign-in goes through the backend, which stores only a normalized email, failure count, and temporary lock expiry. On the fourth failed attempt it pauses sign-in for five minutes and asks Supabase Auth to email the account's recovery link. Configure Supabase Auth email delivery and the password reset redirect URL for the deployed app. Passwords are sent over HTTPS to Supabase Auth and are never stored by this app.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

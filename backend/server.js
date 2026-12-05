@@ -21,6 +21,53 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
 
+// Login attempts are counted by normalized email. On the fourth failure we
+// pause sign-in for five minutes and send Supabase's password recovery email.
+app.post('/api/auth/login', async (req, res) => {
+  const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  const password = typeof req.body.password === 'string' ? req.body.password : '';
+  if (!email || !password) return res.status(400).json({ error: 'Enter your email and password.' });
+  try {
+    const state = await pool.query('select failed_attempts, locked_until from public.login_attempts where email = $1', [email]);
+    const lock = state.rows[0];
+    if (lock?.locked_until && new Date(lock.locked_until) > new Date()) {
+      const mins = Math.max(1, Math.ceil((new Date(lock.locked_until) - Date.now()) / 60000));
+      return res.status(429).json({ error: `Sign-in is paused after repeated failed attempts. Try again in about ${mins} minute${mins === 1 ? '' : 's'}. We sent a security email with a password reset link if this was not you.` });
+    }
+
+    const authResponse = await fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: { apikey: supabasePublishableKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    const authResult = await authResponse.json();
+    if (!authResponse.ok) {
+      const failed = Number(lock?.failed_attempts || 0) + 1;
+      if (failed >= 4) {
+        await pool.query(`insert into public.login_attempts (email, failed_attempts, locked_until)
+          values ($1, 4, now() + interval '5 minutes')
+          on conflict (email) do update set failed_attempts = 4, locked_until = now() + interval '5 minutes', updated_at = now()`, [email]);
+        // This sends a one-time recovery link to the account email, allowing
+        // the owner to reset the password if the attempts were not theirs.
+        await fetch(`${supabaseUrl}/auth/v1/recover`, {
+          method: 'POST',
+          headers: { apikey: supabasePublishableKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        return res.status(429).json({ error: 'Four sign-in attempts failed. Sign-in is paused for 5 minutes. We sent a security email with a password reset link if this was not you.' });
+      }
+      await pool.query(`insert into public.login_attempts (email, failed_attempts)
+        values ($1, $2) on conflict (email) do update set failed_attempts = $2, updated_at = now()`, [email, failed]);
+      return res.status(401).json({ error: 'Email or password is incorrect.' });
+    }
+    await pool.query('delete from public.login_attempts where email = $1', [email]);
+    res.json(authResult);
+  } catch (error) {
+    console.error('Sign-in request failed:', error.message);
+    res.status(503).json({ error: 'Sign-in is temporarily unavailable. Please try again.' });
+  }
+});
+
 app.get('/api/health', async (_req, res) => {
   try {
     await pool.query('select 1');

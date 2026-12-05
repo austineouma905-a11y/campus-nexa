@@ -10,6 +10,11 @@ export default function AuthScreen({ supabase, configurationMissing }) {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const passwordMeetsPolicy = password.length >= 8
+    && /[A-Z]/.test(password)
+    && /[a-z]/.test(password)
+    && /\d/.test(password)
+    && /[^A-Za-z0-9]/.test(password);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -19,6 +24,7 @@ export default function AuthScreen({ supabase, configurationMissing }) {
 
     try {
       if (mode === 'signup') {
+        if (!passwordMeetsPolicy) throw new Error('Use at least 8 characters, including uppercase and lowercase letters, a number, and a symbol.');
         const { data, error: signUpError } = await supabase.auth.signUp({
           email: email.trim(),
           password,
@@ -31,11 +37,15 @@ export default function AuthScreen({ supabase, configurationMissing }) {
           setMessage('Account created. Your student profile is ready.');
         }
       } else {
-        const { error: signInError } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password,
+        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api'}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.trim(), password }),
         });
-        if (signInError) throw signInError;
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not sign in.');
+        const { error: sessionError } = await supabase.auth.setSession({ access_token: result.access_token, refresh_token: result.refresh_token });
+        if (sessionError) throw sessionError;
       }
     } catch (submitError) {
       setError(submitError.message || 'Could not complete that request.');
@@ -80,7 +90,8 @@ export default function AuthScreen({ supabase, configurationMissing }) {
             <input className="text-input" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
           </label>
           <label className="form-field">Password
-            <input className="text-input" type="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required />
+            <input className="text-input" type="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={mode === 'signup' ? 8 : undefined} value={password} onChange={(event) => setPassword(event.target.value)} required />
+            {mode === 'signup' && <small>At least 8 characters with uppercase and lowercase letters, a number, and a symbol.</small>}
           </label>
           <button className="btn btn-primary auth-submit" type="submit" disabled={busy}>
             {busy ? 'Please wait…' : mode === 'signup' ? 'Create account' : 'Sign in'}
