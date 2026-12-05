@@ -1,0 +1,20 @@
+.student-verification-panel{max-width:760px;margin:24px auto;padding:28px;border:1px solid #e5eaf2;border-radius:14px;background:#fff}
+.student-verification-panel .section-header{margin-bottom:22px}
+.verification-submit-form{display:grid;gap:18px;max-width:560px}
+.verification-submit-form input[type=file]{padding:12px;border:1px dashed #cdd5e2;border-radius:8px;background:#fafbfe;color:#38455e}
+.verification-submit-form small{color:#7b8799;font-weight:400}
+.verification-consent{display:flex;align-items:flex-start;gap:10px;color:#59667d;font-size:12px;line-height:1.6}
+.verification-consent input{margin-top:3px}
+.verification-pending{padding:18px;border:1px solid #e8d9a6;border-radius:10px;background:#fffaf0;color:#644f1a}
+.verification-pending p{margin:6px 0;color:#75653a}
+.verification-review-section{padding:24px}
+.verification-queue{display:grid;gap:18px}
+.verification-review-card{padding:18px;border:1px solid #e5eaf2;border-radius:12px;background:#fff}
+.verification-review-details h3{color:#202c45}
+.verification-review-details p,.verification-review-details small{display:block;margin-top:5px;color:#758197}
+.verification-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.verification-images figure{min-width:0;margin:0}
+.verification-images img{display:block;width:100%;max-height:380px;object-fit:contain;border:1px solid #e5eaf2;border-radius:8px;background:#f5f7fb}
+.verification-images figcaption{margin-top:6px;color:#66738a;font-size:12px}
+.verification-review-actions{display:flex;gap:10px}
+@media(max-width:560px){.verification-images{grid-template-columns:1fr}.student-verification-panel{margin:12px;padding:20px}}

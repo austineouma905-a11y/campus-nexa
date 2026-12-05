@@ -8,6 +8,7 @@ const app = express();
 const port = Number(process.env.PORT) || 3000;
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabasePublishableKey = process.env.SUPABASE_PUBLISHABLE_KEY;
+const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 if (!process.env.DATABASE_URL) {
   throw new Error('DATABASE_URL is missing. Add it to backend/.env.');
@@ -58,7 +59,7 @@ app.post('/api/auth/login', async (req, res) => {
       }
       await pool.query(`insert into public.login_attempts (email, failed_attempts)
         values ($1, $2) on conflict (email) do update set failed_attempts = $2, updated_at = now()`, [email, failed]);
-      return res.status(401).json({ error: 'Email or password is incorrect.' });
+      return res.status(401).json({ error: 'Invalid input. Check your email and password.' });
     }
     await pool.query('delete from public.login_attempts where email = $1', [email]);
     res.json(authResult);
@@ -105,6 +106,148 @@ async function requireUser(req, res, next) {
 }
 
 app.use('/api', requireUser);
+
+async function requireSuperAdmin(req, res, next) {
+  try {
+    const result = await pool.query(
+      "select 1 from public.role_assignments where user_id = $1 and role = 'super_admin' limit 1",
+      [req.authUser.id]
+    );
+    if (!result.rowCount) return res.status(403).json({ error: 'Super admin access is required.' });
+    next();
+  } catch (error) {
+    console.error('Could not check super admin role:', error.message);
+    res.status(500).json({ error: 'Could not verify admin access.' });
+  }
+}
+
+async function requireVerifiedStudent(req, res, next) {
+  try {
+    const result = await pool.query(
+      `select exists(select 1 from public.student_verifications where user_id = $1 and status = 'verified')
+              or exists(select 1 from public.role_assignments where user_id = $1 and role = 'super_admin') as allowed`,
+      [req.authUser.id]
+    );
+    if (!result.rows[0]?.allowed) return res.status(403).json({ error: 'Student verification is required before using this feature.' });
+    next();
+  } catch (error) {
+    console.error('Could not check student verification:', error.message);
+    res.status(500).json({ error: 'Could not verify student status.' });
+  }
+}
+
+async function storageAdminRequest(path, options = {}) {
+  if (!supabaseServiceRoleKey) throw new Error('SUPABASE_SERVICE_ROLE_KEY is not configured.');
+  return fetch(`${supabaseUrl}/storage/v1${path}`, {
+    ...options,
+    headers: {
+      apikey: supabaseServiceRoleKey,
+      Authorization: `Bearer ${supabaseServiceRoleKey}`,
+      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...options.headers,
+    },
+  });
+}
+
+app.get('/api/verification/me', async (req, res) => {
+  try {
+    const result = await pool.query(
+      'select status, submitted_at as "submittedAt", review_note as "reviewNote" from public.student_verifications where user_id = $1',
+      [req.authUser.id]
+    );
+    res.json(result.rows[0] || { status: 'unverified' });
+  } catch (error) {
+    console.error('Could not load student verification:', error.message);
+    res.status(500).json({ error: 'Could not load verification status.' });
+  }
+});
+
+app.post('/api/verification/submit', async (req, res) => {
+  const { idImagePath, faceImagePath, consent } = req.body;
+  if (consent !== true) return res.status(400).json({ error: 'Consent is required to submit these images.' });
+  const expectedPrefix = `${req.authUser.id}/`;
+  const validPath = (path, name) => typeof path === 'string'
+    && path.startsWith(expectedPrefix)
+    && new RegExp(`^${req.authUser.id}/${name}\\.(jpg|jpeg|png|webp)$`, 'i').test(path);
+  if (!validPath(idImagePath, 'student-id') || !/\.(jpg|jpeg|png|webp)$/i.test(idImagePath)
+    || !validPath(faceImagePath, 'face') || !/\.(jpg|jpeg|png|webp)$/i.test(faceImagePath)) {
+    return res.status(400).json({ error: 'Upload a valid student ID image and selfie first.' });
+  }
+  try {
+    const profile = await pool.query('select student_id from public.profiles where id = $1', [req.authUser.id]);
+    if (!profile.rows[0]?.student_id) return res.status(400).json({ error: 'Add your student registration number first.' });
+    const existing = await pool.query('select status from public.student_verifications where user_id = $1', [req.authUser.id]);
+    if (existing.rows[0]?.status === 'verified') return res.status(409).json({ error: 'Your student account is already verified.' });
+    const result = await pool.query(
+      `insert into public.student_verifications (user_id, status, id_image_path, face_image_path, submitted_at, consented_at, reviewed_at, reviewed_by, review_note, updated_at)
+       values ($1, 'pending', $2, $3, now(), now(), null, null, null, now())
+       on conflict (user_id) do update set status = 'pending', id_image_path = excluded.id_image_path,
+         face_image_path = excluded.face_image_path, submitted_at = now(), consented_at = now(), reviewed_at = null,
+         reviewed_by = null, review_note = null, updated_at = now()
+       returning status, submitted_at as "submittedAt"`,
+      [req.authUser.id, idImagePath, faceImagePath]
+    );
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error('Could not submit student verification:', error.message);
+    res.status(500).json({ error: 'Could not submit verification.' });
+  }
+});
+
+app.get('/api/admin/student-verifications', requireSuperAdmin, async (_req, res) => {
+  try {
+    const result = await pool.query(
+      `select v.user_id as "userId", p.full_name as "fullName", p.email,
+              p.student_id as "studentId", v.submitted_at as "submittedAt",
+              v.id_image_path as "idImagePath", v.face_image_path as "faceImagePath"
+       from public.student_verifications v join public.profiles p on p.id = v.user_id
+       where v.status = 'pending' order by v.submitted_at asc`
+    );
+    const queue = await Promise.all(result.rows.map(async (item) => {
+      const sign = async (imagePath) => {
+        const response = await storageAdminRequest(`/object/sign/student-verification/${imagePath.split('/').map(encodeURIComponent).join('/')}`, {
+          method: 'POST', body: JSON.stringify({ expiresIn: 300 }),
+        });
+        if (!response.ok) throw new Error('Could not create a temporary image link.');
+        const { signedURL } = await response.json();
+        return signedURL.startsWith('http') ? signedURL : `${supabaseUrl}/storage/v1${signedURL}`;
+      };
+      return { ...item, idImageUrl: await sign(item.idImagePath), faceImageUrl: await sign(item.faceImagePath) };
+    }));
+    res.json(queue);
+  } catch (error) {
+    console.error('Could not load student verification queue:', error.message);
+    res.status(503).json({ error: 'Could not load the review queue. Check the storage admin key.' });
+  }
+});
+
+app.patch('/api/admin/student-verifications/:userId', requireSuperAdmin, async (req, res) => {
+  const { decision, note = '' } = req.body;
+  if (!['verified', 'rejected'].includes(decision)) return res.status(400).json({ error: 'Choose approve or reject.' });
+  if (typeof note !== 'string' || note.length > 500) return res.status(400).json({ error: 'Review note must be 500 characters or fewer.' });
+  try {
+    const result = await pool.query(
+      "select id_image_path, face_image_path from public.student_verifications where user_id = $1 and status = 'pending'",
+      [req.params.userId]
+    );
+    const submission = result.rows[0];
+    if (!submission) return res.status(404).json({ error: 'Pending verification was not found.' });
+    const removeResponse = await storageAdminRequest('/object/student-verification', {
+      method: 'DELETE', body: JSON.stringify({ prefixes: [submission.id_image_path, submission.face_image_path] }),
+    });
+    if (!removeResponse.ok) throw new Error('Could not securely delete submitted images.');
+    await pool.query(
+      `update public.student_verifications set status = $1, id_image_path = null, face_image_path = null,
+         reviewed_at = now(), reviewed_by = $2, review_note = nullif($3, ''), updated_at = now()
+       where user_id = $4`,
+      [decision, req.authUser.id, note.trim(), req.params.userId]
+    );
+    res.json({ status: decision });
+  } catch (error) {
+    console.error('Could not review student verification:', error.message);
+    res.status(503).json({ error: 'Could not complete review and image deletion.' });
+  }
+});
 
 app.get('/api/me', async (req, res) => {
   try {
@@ -180,7 +323,7 @@ app.get('/api/venues', async (_req, res) => {
   }
 });
 
-app.get('/api/booking-requests', async (req, res) => {
+app.get('/api/booking-requests', requireVerifiedStudent, async (req, res) => {
   try {
     const result = await pool.query(
       `select id, resource_id as "resourceId", resource_title as "resourceTitle",
@@ -198,7 +341,7 @@ app.get('/api/booking-requests', async (req, res) => {
   }
 });
 
-app.post('/api/booking-requests', async (req, res) => {
+app.post('/api/booking-requests', requireVerifiedStudent, async (req, res) => {
   const { resourceId, resourceTitle, adminHub, day, timeSlot, notes } = req.body;
   const requiredText = [resourceId, resourceTitle, adminHub, timeSlot, notes];
   if (!requiredText.every((value) => typeof value === 'string' && value.trim())) {

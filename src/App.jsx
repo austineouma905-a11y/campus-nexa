@@ -1,6 +1,7 @@
 ﻿import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import "./ProfileModal.css";
+import "./StudentVerification.css";
 import officialVenueRooms from "./officialVenueRooms.json";
 import { supabase } from "./lib/supabase.js";
 
@@ -513,13 +514,13 @@ function getNameInitials(name = "") {
 }
 
 export default function App({ session, onSignOut }) {
-  // Until the super-admin assignment flow is added, signed-in accounts use
-  // the student view. The old client-side role switch is intentionally gone.
+  // Campus requests remain the student view; only the verification queue is
+  // exposed to accounts with a server-verified super-admin assignment.
   const roleView = "user";
   const [activeTab, setActiveTab] = useState(() => {
     try {
       const savedTab = window.sessionStorage.getItem("campus-nexa-active-tab");
-      return ["overview", "venues", "sports", "marketplace", "news", "requests"].includes(savedTab) ? savedTab : "overview";
+      return ["overview", "venues", "sports", "marketplace", "news", "requests", "student-verifications"].includes(savedTab) ? savedTab : "overview";
     } catch {
       return "overview";
     }
@@ -530,6 +531,15 @@ export default function App({ session, onSignOut }) {
   const [requestsLoadError, setRequestsLoadError] = useState("");
   const [profileData, setProfileData] = useState(null);
   const [profileRoles, setProfileRoles] = useState([]);
+  const [verificationStatus, setVerificationStatus] = useState(null);
+  const [verificationError, setVerificationError] = useState("");
+  const [verificationNotice, setVerificationNotice] = useState("");
+  const [idImageFile, setIdImageFile] = useState(null);
+  const [faceImageFile, setFaceImageFile] = useState(null);
+  const [verificationBusy, setVerificationBusy] = useState(false);
+  const [verificationConsent, setVerificationConsent] = useState(false);
+  const [verificationQueue, setVerificationQueue] = useState([]);
+  const isSuperAdmin = profileRoles.some((assignment) => assignment.role === "super_admin");
   const [profileLoadError, setProfileLoadError] = useState("");
   const [profilePhotoUrl, setProfilePhotoUrl] = useState("");
   const [profilePhotoPreview, setProfilePhotoPreview] = useState("");
@@ -576,6 +586,109 @@ export default function App({ session, onSignOut }) {
       });
     return () => { cancelled = true; };
   }, [session.access_token]);
+
+  useEffect(() => {
+    if (!profileData || isSuperAdmin || activeTab !== "student-verifications") return;
+    setActiveTab("overview");
+    try {
+      window.sessionStorage.setItem("campus-nexa-active-tab", "overview");
+    } catch {
+      // Keep the verified user's navigation usable without browser storage.
+    }
+  }, [activeTab, isSuperAdmin, profileData]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_BASE_URL}/verification/me`, { headers: { Authorization: `Bearer ${session.access_token}` } })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not load student verification.");
+        return result;
+      })
+      .then((result) => { if (!cancelled) setVerificationStatus(result); })
+      .catch((error) => { if (!cancelled) setVerificationError(error.message); });
+    return () => { cancelled = true; };
+  }, [session.access_token]);
+
+  useEffect(() => {
+    if (!isSuperAdmin || activeTab !== "student-verifications") return undefined;
+    let cancelled = false;
+    fetch(`${API_BASE_URL}/admin/student-verifications`, { headers: { Authorization: `Bearer ${session.access_token}` } })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not load the review queue.");
+        return result;
+      })
+      .then((result) => { if (!cancelled) { setVerificationQueue(result); setVerificationError(""); } })
+      .catch((error) => { if (!cancelled) setVerificationError(error.message); });
+    return () => { cancelled = true; };
+  }, [activeTab, isSuperAdmin, session.access_token]);
+
+  async function submitStudentVerification(event) {
+    event.preventDefault();
+    setVerificationError("");
+    setVerificationNotice("");
+    if (!idImageFile || !faceImageFile) {
+      setVerificationError("Upload a photo of your student ID and take a selfie.");
+      return;
+    }
+    if (!verificationConsent) {
+      setVerificationError("Please confirm that you understand how these images will be used.");
+      return;
+    }
+    const allowed = ["image/jpeg", "image/png", "image/webp"];
+    if (![idImageFile, faceImageFile].every((file) => allowed.includes(file.type) && file.size <= 10 * 1024 * 1024)) {
+      setVerificationError("Use JPG, PNG, or WebP images up to 10 MB each.");
+      return;
+    }
+    setVerificationBusy(true);
+    try {
+      const idImagePath = `${session.user.id}/student-id.jpg`;
+      const faceImagePath = `${session.user.id}/face.jpg`;
+      const bucket = supabase.storage.from("student-verification");
+      const idUpload = await bucket.upload(idImagePath, idImageFile, { upsert: false, contentType: idImageFile.type });
+      if (idUpload.error) throw idUpload.error;
+      const faceUpload = await bucket.upload(faceImagePath, faceImageFile, { upsert: false, contentType: faceImageFile.type });
+      if (faceUpload.error) {
+        await bucket.remove([idImagePath]);
+        throw faceUpload.error;
+      }
+      const response = await fetch(`${API_BASE_URL}/verification/submit`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ idImagePath, faceImagePath, consent: verificationConsent }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        await bucket.remove([idImagePath, faceImagePath]);
+        throw new Error(result.error || "Could not submit verification.");
+      }
+      setVerificationStatus(result);
+      setVerificationNotice("Your photos were submitted to the super admin for review.");
+      setIdImageFile(null);
+      setFaceImageFile(null);
+    } catch (error) {
+      setVerificationError(error.message || "Could not submit verification.");
+    } finally {
+      setVerificationBusy(false);
+    }
+  }
+
+  async function decideStudentVerification(userId, decision) {
+    setVerificationError("");
+    try {
+      const response = await fetch(`${API_BASE_URL}/admin/student-verifications/${userId}`, {
+        method: "PATCH",
+        headers: { Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ decision }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not save the review.");
+      setVerificationQueue((queue) => queue.filter((item) => item.userId !== userId));
+    } catch (error) {
+      setVerificationError(error.message || "Could not save the review.");
+    }
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -861,6 +974,7 @@ export default function App({ session, onSignOut }) {
           <button type="button" className={`nav-item nav-tab ${activeTab === "marketplace" ? "selected" : ""}`} onClick={() => navigateToTab("marketplace")}><DashboardIcon name="marketplace" /> Marketplace</button>
           <button type="button" className={`nav-item nav-tab ${activeTab === "news" ? "selected" : ""}`} onClick={() => navigateToTab("news")}><DashboardIcon name="news" /> Events &amp; news</button>
           <button type="button" className={`nav-item nav-tab ${activeTab === "requests" ? "selected" : ""}`} onClick={() => navigateToTab("requests")}><DashboardIcon name="requests" /> My requests <em>{requests.length}</em></button>
+          {isSuperAdmin && <button type="button" className={`nav-item nav-tab ${activeTab === "student-verifications" ? "selected" : ""}`} onClick={() => navigateToTab("student-verifications")}>Student verification</button>}
         </nav>
         <div className="sidebar-bottom">
           <div className="sidebar-account">
@@ -876,7 +990,7 @@ export default function App({ session, onSignOut }) {
 
       <main className="main-panel" id="top">
         <header className="topbar">
-          <div><span className="breadcrumb">Campus Nexa</span><span className="breadcrumb-sep">/</span><strong>{{ overview: "Dashboard", venues: "Class venues", sports: "Sports facilities", marketplace: "Marketplace", news: "Events & news", requests: "My requests" }[activeTab]}</strong></div>
+          <div><span className="breadcrumb">Campus Nexa</span><span className="breadcrumb-sep">/</span><strong>{{ overview: "Dashboard", venues: "Class venues", sports: "Sports facilities", marketplace: "Marketplace", news: "Events & news", requests: "My requests", "student-verifications": "Student verification" }[activeTab]}</strong></div>
           <div className="topbar-account">
             <button
               type="button"
@@ -895,7 +1009,40 @@ export default function App({ session, onSignOut }) {
           </div>
         </header>
         <div className="dashboard-content">
-          {activeTab === "venues" ? (
+          {isSuperAdmin && activeTab === "student-verifications" ? (
+            <section className="section verification-review-section">
+              <div className="section-header"><h2>Student verification reviews</h2><p>Compare the student ID details with the student’s selfie. Submitted images are deleted when you make a decision.</p></div>
+              {verificationError && <div className="alert-error">{verificationError}</div>}
+              {verificationQueue.length === 0 ? <p>No pending student verification reviews.</p> : <div className="verification-queue">
+                {verificationQueue.map((item) => <article className="verification-review-card" key={item.userId}>
+                  <div className="verification-review-details"><h3>{item.fullName}</h3><p>{item.email} · Registration no: {item.studentId}</p><small>Submitted {new Date(item.submittedAt).toLocaleString()}</small></div>
+                  <div className="verification-images"><figure><img src={item.idImageUrl} alt={`${item.fullName} student ID`} /><figcaption>Student ID</figcaption></figure><figure><img src={item.faceImageUrl} alt={`${item.fullName} selfie`} /><figcaption>Selfie</figcaption></figure></div>
+                  <div className="verification-review-actions"><button type="button" className="btn-approve" onClick={() => decideStudentVerification(item.userId, "verified")}>Approve student</button><button type="button" className="btn-reject" onClick={() => decideStudentVerification(item.userId, "rejected")}>Reject</button></div>
+                </article>)}
+              </div>}
+            </section>
+          ) : !isSuperAdmin && verificationStatus?.status !== "verified" ? (
+            <section className="section student-verification-panel">
+              <div className="section-header"><p className="eyebrow">STUDENT ACCOUNT</p><h2>Verify your student status</h2><p>Submit a clear photo of your student ID and a selfie. The super admin will compare them and approve or reject the submission.</p></div>
+              {verificationError && <div className="alert-error">{verificationError}</div>}
+              {verificationNotice && <div className="auth-message" role="status">{verificationNotice}</div>}
+              {!verificationStatus ? <p>Loading verification status…</p> : verificationStatus.status === "pending" ? <div className="verification-pending"><h3>Review pending</h3><p>Your student ID and selfie are with the super admin for review. Student features will unlock after approval.</p><small>Submitted {verificationStatus.submittedAt ? new Date(verificationStatus.submittedAt).toLocaleString() : ""}</small></div> : <>
+                {verificationStatus.status === "rejected" && <div className="alert-error">Your previous submission was not approved. Check your details and submit clear images again.</div>}
+                <form className="verification-submit-form" onSubmit={submitStudentVerification}>
+                  <label className="form-field">Photo of your student ID
+                    <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setIdImageFile(event.target.files?.[0] || null)} required />
+                    <small>Make sure your name and registration number are readable.</small>
+                  </label>
+                  <label className="form-field">Take a selfie
+                    <input type="file" accept="image/*" capture="user" onChange={(event) => setFaceImageFile(event.target.files?.[0] || null)} required />
+                    <small>Use a clear, recent photo with your face visible.</small>
+                  </label>
+                  <label className="verification-consent"><input type="checkbox" checked={verificationConsent} onChange={(event) => setVerificationConsent(event.target.checked)} required /> I agree to submit these images for student verification. The super admin can view them for review, and they will be deleted after a decision. If I prefer not to upload them, I can ask the super admin about in-person verification.</label>
+                  <button className="btn btn-primary" type="submit" disabled={verificationBusy}>{verificationBusy ? "Submitting…" : "Submit for review"}</button>
+                </form>
+              </>}
+            </section>
+          ) : activeTab === "venues" ? (
             <>
               <section className="welcome-row tab-welcome">
                 <div><p className="eyebrow">CAMPUS SPACES</p><h1>{roleView === "classRep" ? "Confirm venue use." : "Find your next venue."}</h1><p>{roleView === "classRep" ? "Select a day and period, then mark each venue in use or available." : "Explore lecture halls and event spaces, check availability, and send a booking request."}</p></div>

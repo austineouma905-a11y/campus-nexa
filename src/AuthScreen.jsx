@@ -7,6 +7,8 @@ export default function AuthScreen({ supabase, configurationMissing }) {
   const [studentId, setStudentId] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -25,6 +27,7 @@ export default function AuthScreen({ supabase, configurationMissing }) {
     try {
       if (mode === 'signup') {
         if (!passwordMeetsPolicy) throw new Error('Use at least 8 characters, including uppercase and lowercase letters, a number, and a symbol.');
+        if (password !== confirmPassword) throw new Error('The passwords do not match.');
         const { data, error: signUpError } = await supabase.auth.signUp({
           email: email.trim(),
           password,
@@ -32,7 +35,7 @@ export default function AuthScreen({ supabase, configurationMissing }) {
         });
         if (signUpError) throw signUpError;
         if (!data.session) {
-          setMessage('Account created. Check your email to confirm it, then sign in.');
+          setMessage('Account created. Email confirmation is enabled in Supabase, so confirm your email before signing in.');
         } else {
           setMessage('Account created. Your student profile is ready.');
         }
@@ -44,6 +47,11 @@ export default function AuthScreen({ supabase, configurationMissing }) {
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || 'Could not sign in.');
+        try {
+          window.sessionStorage.setItem('campus-nexa-active-tab', 'overview');
+        } catch {
+          // The app defaults to Overview if browser storage is unavailable.
+        }
         const { error: sessionError } = await supabase.auth.setSession({ access_token: result.access_token, refresh_token: result.refresh_token });
         if (sessionError) throw sessionError;
       }
@@ -90,9 +98,18 @@ export default function AuthScreen({ supabase, configurationMissing }) {
             <input className="text-input" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
           </label>
           <label className="form-field">Password
-            <input className="text-input" type="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={mode === 'signup' ? 8 : undefined} value={password} onChange={(event) => setPassword(event.target.value)} required />
+            <span className="password-input-wrap">
+              <input className="text-input" type={showPassword ? 'text' : 'password'} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={mode === 'signup' ? 8 : undefined} value={password} onChange={(event) => setPassword(event.target.value)} required />
+              <button className="password-visibility" type="button" onClick={() => setShowPassword((shown) => !shown)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}>{showPassword ? 'Hide' : 'Show'}</button>
+            </span>
             {mode === 'signup' && <small>At least 8 characters with uppercase and lowercase letters, a number, and a symbol.</small>}
           </label>
+          {mode === 'signup' && <label className="form-field">Confirm password
+            <span className="password-input-wrap">
+              <input className="text-input" type={showPassword ? 'text' : 'password'} autoComplete="new-password" minLength={8} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required />
+              <button className="password-visibility" type="button" onClick={() => setShowPassword((shown) => !shown)} aria-label={showPassword ? 'Hide passwords' : 'Show passwords'} aria-pressed={showPassword}>{showPassword ? 'Hide' : 'Show'}</button>
+            </span>
+          </label>}
           <button className="btn btn-primary auth-submit" type="submit" disabled={busy}>
             {busy ? 'Please wait…' : mode === 'signup' ? 'Create account' : 'Sign in'}
           </button>
